@@ -201,8 +201,8 @@ export default function WaaromLifeGixPage() {
                 },
               ].map((item, i) => (
                 <div key={i} className="p-6 rounded-2xl bg-white/[0.03] border border-white/10">
-                  <p className="font-semibold text-white mb-2">❓ {item.q}</p>
-                  <p className="text-white/55 text-sm leading-relaxed">✅ {item.a}</p>
+                  <p className="font-semibold text-white mb-2">{item.q}</p>
+                  <p className="text-white/55 text-sm leading-relaxed">{item.a}</p>
                 </div>
               ))}
             </div>

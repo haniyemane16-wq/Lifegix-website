@@ -273,7 +273,7 @@ function BestelPageInner() {
                             )}
                             {p.id === "visitekaartje" && ACTIE_ACTIEF && (
                               <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-green-500/20 text-green-300 border border-green-500/20">
-                                🎉 Oprichtingskorting
+                                Oprichtingskorting
                               </span>
                             )}
                           </div>
@@ -312,7 +312,6 @@ function BestelPageInner() {
                   <div className="flex items-center justify-between">
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="text-lg">🤖</span>
                         <h3 className="text-lg font-bold text-white">Alleen AI Agent</h3>
                       </div>
                       <p className="text-sm text-white/50 mt-1">

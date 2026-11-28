@@ -81,7 +81,7 @@ export default function WebdesignerWarnsveld() {
 
         {ACTIE_ACTIEF && (
           <div className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300 text-sm font-semibold">
-            🎉 Actie: website visitekaartje voor {euro(ACTIE_PRIJS)} i.p.v. {euro(VISITEKAARTJE_NORMAAL)} — nog beperkt beschikbaar
+            Actie: website visitekaartje voor {euro(ACTIE_PRIJS)} i.p.v. {euro(VISITEKAARTJE_NORMAAL)} — nog beperkt beschikbaar
           </div>
         )}
 
@@ -114,17 +114,14 @@ export default function WebdesignerWarnsveld() {
           <div className="grid md:grid-cols-3 gap-5">
             {[
               {
-                emoji: "📍",
                 titel: "Lokaal en persoonlijk",
                 tekst: "Ik kom uit Warnsveld en ken de lokale markt. Korte lijnen, snel schakelen en altijd direct contact.",
               },
               {
-                emoji: "⚡",
                 titel: "Binnen 1–2 weken live",
                 tekst: "Geen maandenlange trajecten. Jouw website staat snel online zodat je direct klanten kunt aantrekken.",
               },
               {
-                emoji: "💶",
                 titel: "Eerlijke MKB-prijs",
                 tekst: "Geen grote bureaukosten. Scherpe prijs, professioneel resultaat — speciaal voor lokale ondernemers.",
               },
@@ -133,7 +130,6 @@ export default function WebdesignerWarnsveld() {
                 key={v.titel}
                 className="p-6 rounded-2xl bg-white/[0.03] border border-white/[0.08] hover:border-violet-500/20 transition-colors"
               >
-                <div className="text-3xl mb-4">{v.emoji}</div>
                 <h3 className="text-white font-semibold mb-2">{v.titel}</h3>
                 <p className="text-white/50 text-sm leading-relaxed">{v.tekst}</p>
               </div>
@@ -153,7 +149,6 @@ export default function WebdesignerWarnsveld() {
           </p>
           <div className="grid md:grid-cols-2 gap-6">
             <div className="p-7 rounded-2xl bg-white/[0.03] border border-white/[0.08]">
-              <div className="text-2xl mb-3">🌐</div>
               <h3 className="text-white font-bold text-lg mb-2">Website Visitekaartje</h3>
               <p className="text-white/50 text-sm mb-4 leading-relaxed">
                 Professionele website om gevonden te worden. Perfect voor ZZP&apos;ers en kleine bedrijven in Warnsveld en Zutphen die online zichtbaar willen zijn.
@@ -173,7 +168,6 @@ export default function WebdesignerWarnsveld() {
             </div>
 
             <div className="p-7 rounded-2xl bg-white/[0.03] border border-violet-500/20">
-              <div className="text-2xl mb-3">🤖</div>
               <h3 className="text-white font-bold text-lg mb-2">Website + AI Automatisering</h3>
               <p className="text-white/50 text-sm mb-4 leading-relaxed">
                 Website én slimme automatisering die tijd bespaart. Laat AI je klantvragen beantwoorden, afspraken inplannen of offertes versturen.
