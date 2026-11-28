@@ -98,9 +98,10 @@ export default function VoorwaardenPage() {
           </div>
 
           <div>
-            <h2 className="text-xl font-semibold text-white mb-3">7b. Oplevering en acceptatie</h2>
-            <p>Na oplevering heeft de opdrachtgever <strong className="text-white">7 werkdagen</strong> om de website of webapp te beoordelen en eventuele gebreken te melden. Kleine aanpassingen binnen de oorspronkelijke opdracht worden kosteloos verwerkt.</p>
-            <p className="mt-2">Na deze periode, of na schriftelijke goedkeuring, geldt het werk als geaccepteerd. Wijzigingen die buiten de oorspronkelijke opdracht vallen, worden als meerwerk behandeld.</p>
+            <h2 className="text-xl font-semibold text-white mb-3">7b. Oplevering en aanpassingen</h2>
+            <p>Tijdens de bouw past Lifegix de website aan op basis van de feedback van de opdrachtgever, totdat de opdrachtgever tevreden is. De website gaat niet live zonder goedkeuring van de opdrachtgever.</p>
+            <p className="mt-2">Zolang het maandabonnement loopt, kan de opdrachtgever op elk moment gebreken melden en aanpassingen vragen. Gebreken worden kosteloos hersteld. Aanpassingen worden kosteloos uitgevoerd zolang ze binnen het gekozen pakket vallen (bijvoorbeeld het aantal pagina&apos;s en de functies van dat pakket). Dit recht geldt ook na opzegging, tot het einde van de maand waarvoor de opdrachtgever heeft betaald.</p>
+            <p className="mt-2">Wijzigingen buiten het gekozen pakket gelden als meerwerk en worden vooraf met een prijsopgave voorgelegd.</p>
           </div>
 
           <div>
