@@ -21,7 +21,7 @@ const items = [
   },
   {
     q: "Kan ik mijn website zelf aanpassen?",
-    a: "Ja, kleine aanpassingen kun je zelf doen. Voor grotere wijzigingen sta ik altijd klaar — dat is inbegrepen bij het maandabonnement.",
+    a: "Ja, kleine aanpassingen kun je zelf doen. Voor de rest geeft je maandabonnement je het recht om aanpassingen aan mij te vragen, zolang ze binnen je pakket vallen. Ik pas aan totdat je 100% tevreden bent.",
   },
   {
     q: "Ik heb al een website. Kan ik alleen een AI agent afnemen?",
