@@ -67,7 +67,7 @@ export default function VoorwaardenPage() {
 
           <div>
             <h2 className="text-xl font-semibold text-white mb-3">6. Opzegging en beëindiging</h2>
-            <p>Het maandelijkse abonnement kan op elk moment worden opgezegd, via de opzeglink in de bevestigingsmail of schriftelijk via <a href="mailto:hanibal@lifegix.nl" className="text-violet-400 hover:underline">hanibal@lifegix.nl</a>. Bij opzegging eindigt het abonnement aan het einde van de lopende betalingsperiode, dus aan het einde van de maand die de opdrachtgever al heeft betaald. Daarna wordt er niet meer geïncasseerd.</p>
+            <p>Het maandelijkse abonnement kan op elk moment worden opgezegd, via je account op lifegix.nl (Inloggen, met het e-mailadres van de bestelling) of schriftelijk via <a href="mailto:hanibal@lifegix.nl" className="text-violet-400 hover:underline">hanibal@lifegix.nl</a>. Bij opzegging eindigt het abonnement aan het einde van de lopende betalingsperiode, dus aan het einde van de maand die de opdrachtgever al heeft betaald. Daarna wordt er niet meer geïncasseerd.</p>
             <p className="mt-2">Tot het einde van die periode blijft de website online en kan de opdrachtgever aanpassingen vragen (zie 7b). Reeds geïncasseerde bedragen worden niet terugbetaald. Er is geen opzegtermijn buiten de lopende betalingsperiode.</p>
             <p className="mt-2">Er geldt geen minimale contractduur, tenzij schriftelijk anders overeengekomen.</p>
             <p className="mt-2">Na afloop van die periode wordt de hosting beëindigd, tenzij de opdrachtgever de website elders onderbrengt. Lifegix verstrekt op verzoek de bronbestanden.</p>

@@ -28,6 +28,9 @@ export default function Navbar() {
           ))}
         </div>
         <div className="hidden md:flex items-center gap-3">
+          <Link href="/inloggen" className="text-sm text-white/60 hover:text-white transition-colors px-2">
+            Inloggen
+          </Link>
           <Link href="/bestellen" onMouseEnter={prefetchBestellen} onTouchStart={prefetchBestellen} className="text-sm font-medium px-4 py-2 rounded-lg border border-violet-500/40 text-violet-300 hover:bg-violet-500/10 transition-colors">
             Bestellen
           </Link>
@@ -53,6 +56,9 @@ export default function Navbar() {
             </Link>
           ))}
           <div className="flex flex-col gap-2 pt-2 border-t border-white/10">
+            <Link href="/inloggen" onClick={() => setOpen(false)} className="text-sm text-white/70 text-center py-1">
+              Inloggen
+            </Link>
             <Link href="/bestellen" onClick={() => setOpen(false)} className="text-sm font-medium px-4 py-2.5 rounded-lg border border-violet-500/40 text-violet-300 text-center">
               Bestellen
             </Link>

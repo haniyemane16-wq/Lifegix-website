@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import createMollieClient from "@mollie/api-client";
 import { Resend } from "resend";
-import { createOpzegToken } from "@/lib/opzegToken";
 
 export const dynamic = "force-dynamic";
 
@@ -317,11 +316,6 @@ export async function POST(req: NextRequest) {
     console.warn("⚠️ Geen IBAN in metadata — abonnement overgeslagen");
   }
 
-  // Opzeglink: alleen als er een Mollie-klant is (dus een abonnement komt).
-  const opzegLink = mollieKlantId
-    ? `${BASE_URL}/opzeggen?token=${encodeURIComponent(createOpzegToken(mollieKlantId))}`
-    : "";
-
   // ── Bevestigingsmail naar klant ──
   try {
     await resend.emails.send({
@@ -362,10 +356,9 @@ export async function POST(req: NextRequest) {
 
           <div style="background: #111827; border-radius: 8px; padding: 14px; margin-bottom: 24px;">
             <p style="margin: 0; font-size: 13px; color: #9ca3af;">
-              <strong style="color: #ededed;">Opzeggen?</strong> ${opzegLink
-                ? `Dat kan op elk moment via <a href="${opzegLink}" style="color: #a78bfa;">deze link</a>.`
-                : `Stuur een mail naar <a href="mailto:${TO_EMAIL}" style="color: #a78bfa;">${TO_EMAIL}</a>.`}
-              Je betaalt dan tot het einde van de maand die je al hebt betaald. Tot die datum blijft je website online.
+              <strong style="color: #ededed;">Je abonnement beheren of opzeggen?</strong> Log in op
+              <a href="${BASE_URL}/inloggen" style="color: #a78bfa;">${BASE_URL.replace(/^https?:\/\//, "")}/inloggen</a>
+              met het e-mailadres van je bestelling. Opzeggen kan daar op elk moment. Je betaalt dan tot het einde van de maand die je al hebt betaald, en tot die datum blijft je website online.
             </p>
           </div>
 
