@@ -6,5 +6,6 @@ Disallow: /api/
 Disallow: /intake
 Disallow: /marketing
 Disallow: /bedankt
+Disallow: /opzeggen
 
 Sitemap: https://lifegix.nl/sitemap.xml
