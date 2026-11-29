@@ -27,7 +27,7 @@ const demos = [
   {
     url: "https://jh-demo-nieuw.vercel.app",
     label: "Auto",
-    naam: "JH-Autoservice — nieuwe stijl",
+    naam: "JH-Autoservice, nieuwe stijl",
     foto: "/demo/portfolio/jh-nieuw.jpg",
     tekst: "Tweede ontwerp voor JH-Autoservice, in een andere stijl.",
     accent: "#2563eb",
@@ -159,7 +159,7 @@ export default function DemoZoeker() {
         <div className="text-center rounded-2xl border border-white/10 bg-white/5 py-14 px-8">
           <h2 className="text-xl font-bold mb-2">Nog geen demo voor &ldquo;{zoek.trim()}&rdquo;</h2>
           <p className="text-white/60 mb-6 max-w-md mx-auto">
-            Bel of mail even — dan maak ik binnen een paar dagen een demo op maat voor uw bedrijf. Gratis en vrijblijvend.
+            Bel of mail even, dan maak ik binnen een paar dagen een demo voor jouw bedrijf. Gratis en vrijblijvend.
           </p>
           <a href="tel:+31854005545" className="inline-block px-6 py-3.5 rounded-xl bg-violet-600 hover:bg-violet-500 font-semibold text-sm transition-colors purple-glow">
             Bel 085 - 400 55 45
