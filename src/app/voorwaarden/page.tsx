@@ -67,10 +67,10 @@ export default function VoorwaardenPage() {
 
           <div>
             <h2 className="text-xl font-semibold text-white mb-3">6. Opzegging en beëindiging</h2>
-            <p>Het maandelijkse abonnement kan op elk moment worden opgezegd met een opzegtermijn van <strong className="text-white">1 kalendermaand</strong>. Opzegging dient schriftelijk te gebeuren via <a href="mailto:hanibal@lifegix.nl" className="text-violet-400 hover:underline">hanibal@lifegix.nl</a>.</p>
-            <p className="mt-2">Na opzegging wordt de SEPA-machtiging ingetrokken. De dienstverlening loopt door tot het einde van de lopende betalingsperiode.</p>
+            <p>Het maandelijkse abonnement kan op elk moment worden opgezegd, via je account op lifegix.nl (Inloggen, met het e-mailadres van de bestelling) of schriftelijk via <a href="mailto:hanibal@lifegix.nl" className="text-violet-400 hover:underline">hanibal@lifegix.nl</a>. Bij opzegging eindigt het abonnement aan het einde van de lopende betalingsperiode, dus aan het einde van de maand die de opdrachtgever al heeft betaald. Daarna wordt er niet meer geïncasseerd.</p>
+            <p className="mt-2">Tot het einde van die periode blijft de website online en kan de opdrachtgever aanpassingen vragen (zie 7b). Reeds geïncasseerde bedragen worden niet terugbetaald. Er is geen opzegtermijn buiten de lopende betalingsperiode.</p>
             <p className="mt-2">Er geldt geen minimale contractduur, tenzij schriftelijk anders overeengekomen.</p>
-            <p className="mt-2">Bij opzegging blijft de website <strong className="text-white">30 dagen</strong> bereikbaar. Daarna wordt de hosting beëindigd tenzij de opdrachtgever de website elders onderbrengt. Lifegix verstrekt op verzoek de bronbestanden.</p>
+            <p className="mt-2">Na afloop van die periode wordt de hosting beëindigd, tenzij de opdrachtgever de website elders onderbrengt. Lifegix verstrekt op verzoek de bronbestanden.</p>
             <p className="mt-2">De eenmalige vergoeding voor de bouw van de website of AI-agent wordt niet terugbetaald bij opzegging.</p>
           </div>
 
@@ -98,9 +98,10 @@ export default function VoorwaardenPage() {
           </div>
 
           <div>
-            <h2 className="text-xl font-semibold text-white mb-3">7b. Oplevering en acceptatie</h2>
-            <p>Na oplevering heeft de opdrachtgever <strong className="text-white">7 werkdagen</strong> om de website of webapp te beoordelen en eventuele gebreken te melden. Kleine aanpassingen binnen de oorspronkelijke opdracht worden kosteloos verwerkt.</p>
-            <p className="mt-2">Na deze periode, of na schriftelijke goedkeuring, geldt het werk als geaccepteerd. Wijzigingen die buiten de oorspronkelijke opdracht vallen, worden als meerwerk behandeld.</p>
+            <h2 className="text-xl font-semibold text-white mb-3">7b. Oplevering en aanpassingen</h2>
+            <p>Tijdens de bouw past Lifegix de website aan op basis van de feedback van de opdrachtgever, totdat de opdrachtgever tevreden is. De website gaat niet live zonder goedkeuring van de opdrachtgever.</p>
+            <p className="mt-2">Zolang het maandabonnement loopt, kan de opdrachtgever op elk moment gebreken melden en aanpassingen vragen. Gebreken worden kosteloos hersteld. Aanpassingen worden kosteloos uitgevoerd zolang ze binnen het gekozen pakket vallen (bijvoorbeeld het aantal pagina&apos;s en de functies van dat pakket). Dit recht geldt ook na opzegging, tot het einde van de maand waarvoor de opdrachtgever heeft betaald.</p>
+            <p className="mt-2">Wijzigingen buiten het gekozen pakket gelden als meerwerk en worden vooraf met een prijsopgave voorgelegd.</p>
           </div>
 
           <div>

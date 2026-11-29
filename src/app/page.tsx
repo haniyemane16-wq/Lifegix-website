@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import Navbar from "./_components/Navbar";
 import Footer from "./_components/Footer";
@@ -94,10 +95,10 @@ function Hero() {
 /* ─── Stats ──────────────────────────────────────────────── */
 function Stats() {
   const items = [
-    { icon: "⚡", value: "1–2 wkn", label: "Van start tot live" },
-    { icon: "💬", value: "24u", label: "Reactietijd" },
-    { icon: "💶", value: euro(STARTPRIJS_WEBSITE), label: "Startprijs website" },
-    { icon: "✅", value: "100%", label: "Vrijgesteld van BTW" },
+    { value: "1–2 wkn", label: "Van start tot live" },
+    { value: "24u", label: "Reactietijd" },
+    { value: euro(STARTPRIJS_WEBSITE), label: "Startprijs website" },
+    { value: "100%", label: "Vrijgesteld van BTW" },
   ];
   return (
     <div className="border-y border-white/[0.06] py-8 px-6"
@@ -105,7 +106,6 @@ function Stats() {
       <div className="max-w-6xl mx-auto grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
         {items.map((item) => (
           <div key={item.label} className="flex flex-col items-center gap-1">
-            <span className="text-xl mb-1">{item.icon}</span>
             <p className="text-2xl sm:text-3xl font-bold text-white">{item.value}</p>
             <p className="text-xs text-white/40 mt-0.5">{item.label}</p>
           </div>
@@ -214,9 +214,9 @@ function Services() {
 /* ─── How It Works ───────────────────────────────────────── */
 function HowItWorks() {
   const steps = [
-    { number: "01", emoji: "☕", title: "Gesprek", description: "We plannen een kort gesprek (15–30 min) om jouw wensen, doelen en budget te bespreken. Geen verplichtingen, altijd gratis." },
-    { number: "02", emoji: "🔨", title: "Bouwen", description: "Je ontvangt een helder voorstel. Na akkoord start ik direct — website binnen 1–2 weken live, AI-agent in overleg." },
-    { number: "03", emoji: "🚀", title: "Live", description: "Jouw website gaat live. Ik blijf beschikbaar voor aanpassingen, vragen en uitbreidingen — ook na oplevering." },
+    { number: "01", title: "Gesprek", description: "We plannen een kort gesprek (15–30 min) om jouw wensen, doelen en budget te bespreken. Geen verplichtingen, altijd gratis." },
+    { number: "02", title: "Bouwen", description: "Je ontvangt een helder voorstel. Na akkoord start ik direct — website binnen 1–2 weken live, AI-agent in overleg." },
+    { number: "03", title: "Live", description: "Jouw website gaat live. Ik blijf beschikbaar voor aanpassingen, vragen en uitbreidingen — ook na oplevering." },
   ];
   return (
     <section id="werkwijze" className="py-24 px-6 relative">
@@ -241,7 +241,6 @@ function HowItWorks() {
                 <div className="w-10 h-10 rounded-full bg-violet-500/15 border border-violet-500/20 flex items-center justify-center text-violet-400 text-sm font-bold flex-shrink-0">
                   {step.number}
                 </div>
-                <span className="text-2xl">{step.emoji}</span>
               </div>
               <h3 className="text-lg font-semibold mb-3 text-white">{step.title}</h3>
               <p className="text-white/50 text-sm leading-relaxed">{step.description}</p>
@@ -271,7 +270,7 @@ function Pricing() {
       cta: `Start met ${p.naam.replace("Website ", "")}`,
       href: "/bestellen",
       highlight: false,
-      badge: p.normaal ? `🎉 Actie: nog ${ACTIE_PLEKKEN} plekken` : null,
+      badge: p.normaal ? `Actie: nog ${ACTIE_PLEKKEN} plekken` : null,
     })),
     {
       name: "Maatwerk / Webapp", priceEenmalig: "Op maat", originalPrice: null, priceMaand: "Op maat",
@@ -356,7 +355,7 @@ function Pricing() {
         </div>
 
         <p className="mt-6 text-center text-sm text-white/40">
-          🤖 AI-agent toevoegen aan je website? <span className="text-violet-300 font-medium">20% korting</span> op de AI-agent — kies je combinatie bij{" "}
+          AI-agent toevoegen aan je website? <span className="text-violet-300 font-medium">20% korting</span> op de AI-agent — kies je combinatie bij{" "}
           <a href="/bestellen" className="text-violet-300 underline hover:text-violet-200">Bestellen</a>.
         </p>
 
@@ -403,7 +402,7 @@ function Voorbeelden() {
       naam: "AutoFix Pro",
       type: "Autogarage",
       beschrijving: "Dienstenoverzicht, prijstabel, afspraakformulier en FAQ.",
-      emoji: "🔧",
+      foto: "/demo/portfolio/autofix.jpg",
       kleur: "#f97316",
       bg: "from-orange-950/40 to-orange-950/0",
       href: "https://autofixpro-lac.vercel.app",
@@ -413,7 +412,7 @@ function Voorbeelden() {
       naam: "Brasserie De Linde",
       type: "Restaurant",
       beschrijving: "Menukaart, reserveringen, fotogalerij en chef-verhaal.",
-      emoji: "🍽️",
+      foto: "/demo/portfolio/linde.jpg",
       kleur: "#c9a96e",
       bg: "from-amber-950/40 to-amber-950/0",
       href: "https://brasserie-de-linde.vercel.app",
@@ -423,7 +422,7 @@ function Voorbeelden() {
       naam: "Restaurant De Waag",
       type: "Horeca",
       beschrijving: "Elegant serif design, menu, reserveringen en over ons.",
-      emoji: "🥩",
+      foto: "/demo/portfolio/waag.jpg",
       kleur: "#10b981",
       bg: "from-teal-950/40 to-teal-950/0",
       href: "/demo/horeca",
@@ -433,7 +432,7 @@ function Voorbeelden() {
       naam: "FysioFit Zutphen",
       type: "Fysiotherapeut",
       beschrijving: "Licht professioneel design, behandelingen, vergoeding en team.",
-      emoji: "🏥",
+      foto: "/demo/portfolio/fysio.jpg",
       kleur: "#3b90c8",
       bg: "from-blue-950/40 to-blue-950/0",
       href: "/demo/zorg",
@@ -465,10 +464,11 @@ function Voorbeelden() {
               target={d.extern ? "_blank" : undefined}
               rel={d.extern ? "noopener noreferrer" : undefined}
               className="group rounded-2xl overflow-hidden border border-white/[0.08] bg-white/[0.03] hover:border-white/20 hover:-translate-y-1 transition-all duration-200 block">
-              <div className={`h-28 bg-gradient-to-b ${d.bg} flex items-center justify-center relative overflow-hidden`}
+              <div className="relative overflow-hidden bg-black/40"
                 style={{ borderBottom: `1px solid ${d.kleur}20` }}>
-                <span className="text-5xl group-hover:scale-110 transition-transform duration-200">{d.emoji}</span>
-                <svg className="absolute top-3 right-3 w-3.5 h-3.5 text-white/20 group-hover:text-white/50 transition-colors" fill="none" viewBox="0 0 14 14">
+                <Image src={d.foto} alt={`Voorbeeldwebsite ${d.naam}`} width={800} height={438}
+                  className="w-full h-auto group-hover:scale-[1.03] transition-transform duration-300" />
+                <svg className="absolute top-3 right-3 w-4 h-4 text-white/70 drop-shadow group-hover:text-white transition-colors" fill="none" viewBox="0 0 14 14">
                   <path d="M2 12L12 2M12 2H6M12 2v6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
               </div>
@@ -526,9 +526,9 @@ function ContactSection() {
 /* ─── Eerste klanten ─────────────────────────────────────── */
 function EersteKlanten() {
   const voordelen = [
-    { emoji: "💸", titel: "Scherpe startersprijs", tekst: "Als een van mijn eerste klanten krijg je een extra voordelige prijs — in ruil voor je eerlijke feedback." },
-    { emoji: "🎯", titel: "Persoonlijke aandacht", tekst: "Ik heb nu volop tijd om jouw project tot in de puntjes te verzorgen. Jij krijgt mijn volledige focus." },
-    { emoji: "🤝", titel: "Samen opbouwen", tekst: "Tevreden? Dan mag jouw bedrijf met een review in mijn portfolio — zo groeien we samen." },
+    { titel: "Scherpe startersprijs", tekst: "Als een van mijn eerste klanten krijg je een extra voordelige prijs — in ruil voor je eerlijke feedback." },
+    { titel: "Persoonlijke aandacht", tekst: "Ik heb nu volop tijd om jouw project tot in de puntjes te verzorgen. Jij krijgt mijn volledige focus." },
+    { titel: "Samen opbouwen", tekst: "Tevreden? Dan mag jouw bedrijf met een review in mijn portfolio — zo groeien we samen." },
   ];
   return (
     <section className="py-24 px-6 relative overflow-hidden"
@@ -548,7 +548,6 @@ function EersteKlanten() {
         <div className="grid md:grid-cols-3 gap-5">
           {voordelen.map((v) => (
             <div key={v.titel} className="p-6 rounded-2xl bg-white/[0.03] border border-white/[0.08] hover:border-emerald-500/20 transition-colors">
-              <div className="text-3xl mb-4">{v.emoji}</div>
               <h3 className="text-white font-semibold mb-2">{v.titel}</h3>
               <p className="text-white/50 text-sm leading-relaxed">{v.tekst}</p>
             </div>

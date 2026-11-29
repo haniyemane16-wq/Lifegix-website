@@ -197,12 +197,12 @@ export default function WaaromLifeGixPage() {
                 },
                 {
                   q: "Wat als ik niet tevreden ben?",
-                  a: "We werken in rondes: jij geeft feedback, ik pas aan. Dit gaat door totdat je 100% tevreden bent. Ik ga niet live zonder jouw goedkeuring.",
+                  a: "We werken in rondes: jij geeft feedback, ik pas aan. Dit gaat door totdat je 100% tevreden bent. Ik ga niet live zonder jouw goedkeuring. Ook daarna kun je met je abonnement aanpassingen blijven vragen, zolang ze binnen je pakket vallen.",
                 },
               ].map((item, i) => (
                 <div key={i} className="p-6 rounded-2xl bg-white/[0.03] border border-white/10">
-                  <p className="font-semibold text-white mb-2">❓ {item.q}</p>
-                  <p className="text-white/55 text-sm leading-relaxed">✅ {item.a}</p>
+                  <p className="font-semibold text-white mb-2">{item.q}</p>
+                  <p className="text-white/55 text-sm leading-relaxed">{item.a}</p>
                 </div>
               ))}
             </div>

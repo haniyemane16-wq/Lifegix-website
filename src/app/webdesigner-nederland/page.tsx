@@ -77,7 +77,7 @@ export default function WebdesignerNederland() {
 
         {ACTIE_ACTIEF && (
           <div className="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-300 text-sm font-semibold">
-            🎉 Actie: website visitekaartje voor {euro(ACTIE_PRIJS)} i.p.v. {euro(VISITEKAARTJE_NORMAAL)} — nog beperkt beschikbaar
+            Actie: website visitekaartje voor {euro(ACTIE_PRIJS)} i.p.v. {euro(VISITEKAARTJE_NORMAAL)} — nog beperkt beschikbaar
           </div>
         )}
 
@@ -110,17 +110,14 @@ export default function WebdesignerNederland() {
           <div className="grid md:grid-cols-3 gap-5">
             {[
               {
-                emoji: "📞",
                 titel: "Kennismaking via bellen of video",
                 tekst: "We bespreken je wensen gewoon telefonisch of via een videogesprek — net zo persoonlijk als een gesprek aan tafel.",
               },
               {
-                emoji: "💬",
                 titel: "Rechtstreeks contact, geen tussenpersoon",
                 tekst: "Je mailt of appt rechtstreeks met mij — degene die je website daadwerkelijk bouwt. Geen callcenter, geen account­manager.",
               },
               {
-                emoji: "🖥️",
                 titel: "Live meekijken tijdens de bouw",
                 tekst: "Ik deel tussentijds schermopnames of links zodat je precies ziet hoe je website vordert, voordat 'ie live gaat.",
               },
@@ -129,7 +126,6 @@ export default function WebdesignerNederland() {
                 key={v.titel}
                 className="p-6 rounded-2xl bg-white/[0.03] border border-white/[0.08] hover:border-violet-500/20 transition-colors"
               >
-                <div className="text-3xl mb-4">{v.emoji}</div>
                 <h3 className="text-white font-semibold mb-2">{v.titel}</h3>
                 <p className="text-white/50 text-sm leading-relaxed">{v.tekst}</p>
               </div>
@@ -149,7 +145,6 @@ export default function WebdesignerNederland() {
           </p>
           <div className="grid md:grid-cols-2 gap-6">
             <div className="p-7 rounded-2xl bg-white/[0.03] border border-white/[0.08]">
-              <div className="text-2xl mb-3">🌐</div>
               <h3 className="text-white font-bold text-lg mb-2">Website Visitekaartje</h3>
               <p className="text-white/50 text-sm mb-4 leading-relaxed">
                 Professioneel online zichtbaar worden, waar je bedrijf ook gevestigd is. Ideaal voor ZZP&apos;ers en kleine bedrijven.
@@ -169,7 +164,6 @@ export default function WebdesignerNederland() {
             </div>
 
             <div className="p-7 rounded-2xl bg-white/[0.03] border border-violet-500/20">
-              <div className="text-2xl mb-3">🤖</div>
               <h3 className="text-white font-bold text-lg mb-2">Website + AI Automatisering</h3>
               <p className="text-white/50 text-sm mb-4 leading-relaxed">
                 Een website mét een AI-assistent die klantvragen beantwoordt, afspraken inplant of leads opvolgt — ook buiten kantoortijden.
