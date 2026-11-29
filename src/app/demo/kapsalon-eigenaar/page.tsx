@@ -70,13 +70,13 @@ function VragenPortaal({ ownerKey }: { ownerKey: string }) {
     <div className="max-w-3xl mx-auto px-6 py-16">
       <p className="text-xs tracking-[0.3em] uppercase text-[#e0a58c] mb-3">Kapsalon Davines</p>
       <h1 className="font-serif text-3xl text-[#f3e9e4] mb-2">Vragen van de chatbot</h1>
-      <p className="text-[#f3e9e4]/45 text-sm mb-10">
-        Hier komen vragen terecht die de AI-assistent niet zelf kon beantwoorden. Beantwoord je er een, dan gebruikt de
-        bot dat antwoord voortaan ook bij vergelijkbare vragen van andere bezoekers.
+      <p className="text-[#f3e9e4]/60 text-sm mb-10">
+        Hier staan de vragen die de chatbot niet kon beantwoorden. Typ je antwoord erbij, dan gebruikt de bot het
+        voortaan ook als een andere bezoeker iets vergelijkbaars vraagt.
       </p>
 
       {foutmelding && (
-        <p className="mb-6 text-sm text-red-400 bg-red-950/30 border border-red-500/20 rounded-xl px-4 py-3">{foutmelding}</p>
+        <p role="alert" className="mb-6 text-sm text-red-400 bg-red-950/30 border border-red-500/20 rounded-xl px-4 py-3">{foutmelding}</p>
       )}
 
       <section className="mb-14">
@@ -84,9 +84,9 @@ function VragenPortaal({ ownerKey }: { ownerKey: string }) {
           Openstaand {open ? `(${open.length})` : ""}
         </h2>
 
-        {open === null && <p className="text-sm text-[#f3e9e4]/30">Laden…</p>}
+        {open === null && <p className="text-sm text-[#f3e9e4]/55">Laden…</p>}
         {open?.length === 0 && (
-          <p className="text-sm text-[#f3e9e4]/30">Geen openstaande vragen — de bot kon alles zelf beantwoorden.</p>
+          <p className="text-sm text-[#f3e9e4]/55">Geen openstaande vragen. De bot kon alles zelf beantwoorden.</p>
         )}
 
         <div className="flex flex-col gap-4">
@@ -94,14 +94,15 @@ function VragenPortaal({ ownerKey }: { ownerKey: string }) {
             <div key={item.id} className="rounded-2xl border border-[#e0a58c]/15 bg-[#150d0f] p-5">
               <div className="flex items-start justify-between gap-4 mb-3">
                 <p className="text-sm text-[#f3e9e4]/85 font-medium">{item.vraag}</p>
-                {item.gesteldOp && <span className="text-xs text-[#f3e9e4]/25 flex-shrink-0">{formatDatum(item.gesteldOp)}</span>}
+                {item.gesteldOp && <span className="text-xs text-[#f3e9e4]/55 flex-shrink-0">{formatDatum(item.gesteldOp)}</span>}
               </div>
               <textarea
+                aria-label={`Antwoord op: ${item.vraag}`}
                 value={antwoorden[item.id] ?? ""}
                 onChange={(e) => setAntwoorden((prev) => ({ ...prev, [item.id]: e.target.value }))}
-                placeholder="Typ hier je antwoord..."
+                placeholder="Je antwoord"
                 rows={2}
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-[#e0a58c]/15 text-sm text-[#f3e9e4] placeholder-[#f3e9e4]/25 focus:outline-none focus:border-[#e0a58c]/40 resize-none"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-[#e0a58c]/15 text-sm text-[#f3e9e4] placeholder-[#f3e9e4]/45 focus:outline-none focus:border-[#e0a58c]/40 resize-none"
               />
               <div className="flex justify-end mt-2.5">
                 <button
@@ -119,12 +120,12 @@ function VragenPortaal({ ownerKey }: { ownerKey: string }) {
 
       <section>
         <h2 className="text-xs tracking-widest uppercase text-[#e0a58c]/80 mb-4">Onlangs beantwoord</h2>
-        {beantwoord?.length === 0 && <p className="text-sm text-[#f3e9e4]/30">Nog niets beantwoord.</p>}
+        {beantwoord?.length === 0 && <p className="text-sm text-[#f3e9e4]/55">Nog niets beantwoord.</p>}
         <div className="flex flex-col gap-3">
           {beantwoord?.map((item) => (
             <div key={item.id} className="rounded-2xl border border-[#e0a58c]/10 bg-[#150d0f]/60 p-5">
               <p className="text-sm text-[#f3e9e4]/70 font-medium mb-1.5">{item.vraag}</p>
-              <p className="text-sm text-[#f3e9e4]/45 leading-relaxed">{item.antwoord}</p>
+              <p className="text-sm text-[#f3e9e4]/60 leading-relaxed">{item.antwoord}</p>
             </div>
           ))}
         </div>
@@ -155,7 +156,7 @@ function EigenaarInner() {
   if (authorized === "checking") {
     return (
       <main className="min-h-screen bg-[#1b1113] flex items-center justify-center">
-        <p className="text-sm text-[#f3e9e4]/40">Toegang controleren…</p>
+        <p className="text-sm text-[#f3e9e4]/60">Toegang controleren…</p>
       </main>
     );
   }
@@ -164,9 +165,8 @@ function EigenaarInner() {
     return (
       <main className="min-h-screen bg-[#1b1113] flex items-center justify-center px-6 text-center">
         <div>
-          <p className="text-5xl mb-6">🔒</p>
           <h1 className="font-serif text-2xl text-[#f3e9e4] mb-3">Geen toegang</h1>
-          <p className="text-sm text-[#f3e9e4]/40">
+          <p className="text-sm text-[#f3e9e4]/60">
             Voeg <code className="bg-white/10 px-1.5 py-0.5 rounded text-[#e0a58c]">?key=...</code> toe aan de URL.
           </p>
         </div>
