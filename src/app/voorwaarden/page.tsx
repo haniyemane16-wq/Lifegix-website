@@ -70,7 +70,7 @@ export default function VoorwaardenPage() {
             <p>Het maandelijkse abonnement kan op elk moment worden opgezegd met een opzegtermijn van <strong className="text-white">1 kalendermaand</strong>. Opzegging dient schriftelijk te gebeuren via <a href="mailto:hanibal@lifegix.nl" className="text-violet-400 hover:underline">hanibal@lifegix.nl</a>.</p>
             <p className="mt-2">Na opzegging wordt de SEPA-machtiging ingetrokken. De dienstverlening loopt door tot het einde van de lopende betalingsperiode.</p>
             <p className="mt-2">Er geldt geen minimale contractduur, tenzij schriftelijk anders overeengekomen.</p>
-            <p className="mt-2">Bij opzegging blijft de website <strong className="text-white">30 dagen</strong> bereikbaar. Daarna wordt de hosting beëindigd tenzij de opdrachtgever de website elders onderbrengt. Lifegix verstrekt op verzoek de bronbestanden.</p>
+            <p className="mt-2">Bij opzegging blijft de website online tot het einde van de lopende betalingsperiode, dus tot het einde van de maand waarvoor de opdrachtgever heeft betaald. Daarna wordt de hosting beëindigd, tenzij de opdrachtgever de website elders onderbrengt. Lifegix verstrekt op verzoek de bronbestanden.</p>
             <p className="mt-2">De eenmalige vergoeding voor de bouw van de website of AI-agent wordt niet terugbetaald bij opzegging.</p>
           </div>
 
