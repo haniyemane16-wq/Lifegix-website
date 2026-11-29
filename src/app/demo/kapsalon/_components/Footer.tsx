@@ -33,7 +33,7 @@ export default function Footer() {
               <a href="tel:+31575570701" className="hover:text-[#e0a58c] transition-colors">0575 – 57 07 01</a>
             </li>
             <li>Afspraak verplicht</li>
-            <li>Pin en contant — geen creditcard</li>
+            <li>Pin en contant, geen creditcard</li>
           </ul>
         </div>
       </div>

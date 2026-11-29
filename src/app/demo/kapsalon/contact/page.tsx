@@ -47,18 +47,18 @@ export default function ContactPage() {
             </div>
           </div>
 
-          {/* Formulier (demo — niet functioneel) */}
-          <div className="rounded-2xl border border-[#e0a58c]/15 bg-[#150d0f] p-7">
+          {/* Formulier (demo, niet functioneel) */}
+          <div className="rounded-lg border border-[#e0a58c]/15 bg-[#150d0f] p-7">
             <h3 className="font-serif text-lg text-[#f3e9e4] mb-1">Stuur een bericht</h3>
-            <p className="text-sm text-[#f3e9e4]/35 mb-5">We reageren doorgaans dezelfde dag.</p>
+            <p className="text-sm text-[#f3e9e4]/35 mb-5">Voor een afspraak kun je het beste bellen.</p>
             <div className="flex flex-col gap-3">
-              <input disabled placeholder="Naam" className="w-full px-4 py-3 rounded-xl bg-white/5 border border-[#e0a58c]/15 text-sm text-[#f3e9e4] placeholder-[#f3e9e4]/25" />
-              <input disabled placeholder="E-mailadres" className="w-full px-4 py-3 rounded-xl bg-white/5 border border-[#e0a58c]/15 text-sm text-[#f3e9e4] placeholder-[#f3e9e4]/25" />
-              <textarea disabled placeholder="Je bericht..." rows={4} className="w-full px-4 py-3 rounded-xl bg-white/5 border border-[#e0a58c]/15 text-sm text-[#f3e9e4] placeholder-[#f3e9e4]/25 resize-none" />
-              <button disabled className="w-full py-3 rounded-xl bg-[#e0a58c]/40 text-[#1b1113] text-xs tracking-widest uppercase font-bold cursor-not-allowed">
+              <input disabled aria-label="Naam" placeholder="Naam" className="w-full px-4 py-3 rounded-md bg-white/5 border border-[#e0a58c]/15 text-sm text-[#f3e9e4] placeholder-[#f3e9e4]/25" />
+              <input disabled aria-label="E-mailadres" placeholder="E-mailadres" className="w-full px-4 py-3 rounded-md bg-white/5 border border-[#e0a58c]/15 text-sm text-[#f3e9e4] placeholder-[#f3e9e4]/25" />
+              <textarea disabled aria-label="Je bericht" placeholder="Je bericht" rows={4} className="w-full px-4 py-3 rounded-md bg-white/5 border border-[#e0a58c]/15 text-sm text-[#f3e9e4] placeholder-[#f3e9e4]/25 resize-none" />
+              <button disabled className="w-full py-3 rounded-md bg-[#e0a58c]/40 text-[#1b1113] text-xs tracking-widest uppercase font-bold cursor-not-allowed">
                 Versturen
               </button>
-              <p className="text-[10px] text-[#f3e9e4]/25 text-center">Demo-formulier — nog niet actief</p>
+              <p className="text-[10px] text-[#f3e9e4]/25 text-center">Demo-formulier, nog niet actief</p>
             </div>
           </div>
         </div>

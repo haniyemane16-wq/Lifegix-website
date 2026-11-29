@@ -59,7 +59,7 @@ export default function ZorgNavbar() {
         </div>
       </header>
 
-      {/* Mobile menu — buiten header om iOS sticky/fixed bug te vermijden */}
+      {/* Mobile menu buiten de header, om de iOS sticky/fixed bug te vermijden */}
       {open && (
         <div className="md:hidden fixed inset-x-0 z-40" style={{ top: 64, background: C.bg, borderBottom: `1px solid ${C.border}`, boxShadow: "0 4px 16px rgba(0,0,0,0.08)" }}>
           {navLinks.map((l) => (

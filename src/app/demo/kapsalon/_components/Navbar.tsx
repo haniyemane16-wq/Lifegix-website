@@ -42,7 +42,7 @@ export default function Navbar() {
             Bel voor afspraak
           </a>
 
-          {/* Hamburger — alleen zichtbaar onder md */}
+          {/* Hamburger, alleen zichtbaar onder md */}
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
