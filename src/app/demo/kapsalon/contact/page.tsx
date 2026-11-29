@@ -17,15 +17,15 @@ export default function ContactPage() {
             <div>
               <h3 className="text-xs tracking-widest uppercase text-[#e0a58c] mb-3">Adres</h3>
               <p className="text-[#f3e9e4]/70 leading-relaxed">
-                Dreiumme 11-13<br />
-                7232 CN Warnsveld<br />
+                Marktstraat 14<br />
+                7231 AB Warnsveld<br />
                 <span className="text-[#f3e9e4]/40 text-sm">Gratis parkeren voor de deur</span>
               </p>
             </div>
             <div>
               <h3 className="text-xs tracking-widest uppercase text-[#e0a58c] mb-3">Telefoon</h3>
-              <a href="tel:+31575570701" className="text-[#f3e9e4]/70 hover:text-[#e0a58c] transition-colors">
-                0575 – 57 07 01
+              <a href="tel:+31575123456" className="text-[#f3e9e4]/70 hover:text-[#e0a58c] transition-colors">
+                0575 – 12 34 56
               </a>
               <p className="text-sm text-[#f3e9e4]/35 mt-1">Afspraak verplicht</p>
             </div>

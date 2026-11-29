@@ -6,8 +6,8 @@ import ChatBot from "./_components/ChatBot";
 export const metadata: Metadata = {
   robots: { index: false, follow: false },
   title: {
-    template: "%s | Kapsalon Davines",
-    default: "Kapsalon Davines, Warnsveld | Demo door Lifegix",
+    template: "%s | Kapsalon Mirte",
+    default: "Kapsalon Mirte, Warnsveld | Demo door Lifegix",
   },
   description:
     "Lokale kapperszaak in Warnsveld. Knippen, kleuren en stylen voor dames en heren. Demo-website gebouwd door Lifegix.",

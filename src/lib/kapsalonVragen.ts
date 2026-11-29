@@ -1,4 +1,4 @@
-// Notion-database voor vragen die de Kapsalon Davines-chatbot niet kon
+// Notion-database voor vragen die de Kapsalon Mirte-chatbot niet kon
 // beantwoorden. Bewust een aparte database van de echte Klanten CRM
 // (NOTION_DB_ID in checkout/webhook), zodat demo-data nooit in de echte
 // bedrijfsadministratie terechtkomt.

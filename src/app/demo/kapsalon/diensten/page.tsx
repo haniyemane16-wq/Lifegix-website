@@ -55,7 +55,7 @@ export default function DienstenPage() {
         </div>
 
         <div className="mt-14 text-center">
-          <a href="tel:+31575570701" className="inline-block px-8 py-3.5 rounded-full bg-[#e0a58c] text-[#1b1113] text-xs tracking-widest uppercase font-bold hover:bg-[#e8b8a2] transition-colors">
+          <a href="tel:+31575123456" className="inline-block px-8 py-3.5 rounded-full bg-[#e0a58c] text-[#1b1113] text-xs tracking-widest uppercase font-bold hover:bg-[#e8b8a2] transition-colors">
             Maak een afspraak
           </a>
         </div>

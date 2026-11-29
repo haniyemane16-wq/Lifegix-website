@@ -322,7 +322,7 @@ function OnboardingFormInner() {
                 ))}
               </div>
               {form.locatieType === "vast" && (
-                <textarea rows={2} value={form.faqLocatie} onChange={(e) => set("faqLocatie", e.target.value)} placeholder="bijv. Dreiumme 11-13, Warnsveld — parkeren kan gratis voor de deur" className={`${inputClass} resize-none mt-3`} />
+                <textarea rows={2} value={form.faqLocatie} onChange={(e) => set("faqLocatie", e.target.value)} placeholder="bijv. Marktstraat 14, Warnsveld, parkeren kan gratis voor de deur" className={`${inputClass} resize-none mt-3`} />
               )}
               {form.locatieType === "geen" && (
                 <textarea rows={2} value={form.faqWerkwijze} onChange={(e) => set("faqWerkwijze", e.target.value)} placeholder="Hoe werkt het dan? bijv. we komen bij de klant langs, of alles verloopt online/telefonisch" className={`${inputClass} resize-none mt-3`} />

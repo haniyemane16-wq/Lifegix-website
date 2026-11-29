@@ -31,11 +31,11 @@ describe("bepaalAntwoord", () => {
 
   it("escalatie: tool-call + begeleidende tekst wordt gebruikt", () => {
     const result = bepaalAntwoord([
-      tekstBlok("Daar heb ik geen info over, bel 0575 – 57 07 01."),
+      tekstBlok("Daar heb ik geen info over, bel 0575 – 12 34 56."),
       toolUseBlok("meld_onbeantwoorde_vraag"),
     ]);
     expect(result.moetEscaleren).toBe(true);
-    expect(result.text).toBe("Daar heb ik geen info over, bel 0575 – 57 07 01.");
+    expect(result.text).toBe("Daar heb ik geen info over, bel 0575 – 12 34 56.");
   });
 
   it("escalatie zonder tekst: valt terug op de standaardtekst i.p.v. een lege bubbel", () => {

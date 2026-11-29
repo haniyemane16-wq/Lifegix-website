@@ -81,11 +81,11 @@ const demos = [
   {
     href: "/demo/kapsalon",
     label: "Diensten",
-    naam: "Kapsalon Davines",
-    foto: "/demo/portfolio/davines.jpg",
+    naam: "Kapsalon Mirte",
+    foto: "/demo/portfolio/kapsalon.jpg",
     tekst: "Kapperswebsite met diensten, prijzen, FAQ-chatbot en contact.",
     accent: "#e0a58c",
-    zoekwoorden: "kapper kapsalon knippen kleuren davines warnsveld",
+    zoekwoorden: "kapper kapsalon knippen kleuren mirte warnsveld",
   },
 ];
 

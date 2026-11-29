@@ -68,7 +68,7 @@ function VragenPortaal({ ownerKey }: { ownerKey: string }) {
 
   return (
     <div className="max-w-3xl mx-auto px-6 py-16">
-      <p className="text-xs tracking-[0.3em] uppercase text-[#e0a58c] mb-3">Kapsalon Davines</p>
+      <p className="text-xs tracking-[0.3em] uppercase text-[#e0a58c] mb-3">Kapsalon Mirte</p>
       <h1 className="font-serif text-3xl text-[#f3e9e4] mb-2">Vragen van de chatbot</h1>
       <p className="text-[#f3e9e4]/60 text-sm mb-10">
         Hier staan de vragen die de chatbot niet kon beantwoorden. Typ je antwoord erbij, dan gebruikt de bot het

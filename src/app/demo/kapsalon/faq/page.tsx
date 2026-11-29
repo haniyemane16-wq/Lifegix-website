@@ -4,7 +4,7 @@ export const metadata: Metadata = { title: "Veelgestelde vragen" };
 
 const FAQS = [
   { v: "Wat zijn jullie openingstijden?", a: "Dinsdag t/m vrijdag van 9:00 tot 18:00, zaterdag van 9:00 tot 16:00. Op maandag en zondag zijn we gesloten." },
-  { v: "Waar zijn jullie te vinden?", a: "Dreiumme 11-13 in Warnsveld, middenin het winkelcentrum. Parkeren kan gratis voor de deur." },
+  { v: "Waar zijn jullie te vinden?", a: "Marktstraat 14 in Warnsveld, in het centrum van het dorp. Parkeren kan gratis voor de deur." },
   { v: "Is een afspraak verplicht?", a: "Ja, een afspraak is verplicht. Bel ons om een afspraak te maken." },
   { v: "Welke betaalmethoden accepteren jullie?", a: "Pin en contant. Helaas geen creditcard." },
   { v: "Doen jullie ook kinderknipbeurten?", a: "Ja, kinderen zijn van harte welkom bij ons." },
@@ -19,7 +19,7 @@ export default function FaqPage() {
           <p className="text-xs tracking-[0.3em] uppercase text-[#e0a58c] mb-4">Vragen?</p>
           <h1 className="font-serif text-4xl text-[#f3e9e4]">Veelgestelde vragen</h1>
           <p className="mt-4 text-[#f3e9e4]/60 max-w-md mx-auto">
-            Staat je vraag er niet bij? Stel hem in de chat rechtsonder, of bel 0575 – 57 07 01.
+            Staat je vraag er niet bij? Stel hem in de chat rechtsonder, of bel 0575 – 12 34 56.
           </p>
         </div>
 
