@@ -259,6 +259,135 @@ function AbonnementenBeheren({ adminKey }: { adminKey: string }) {
   );
 }
 
+
+type KlantGevonden = {
+  mollie: { id: string; naam: string; lopendeAbonnementen: number }[];
+  notion: { id: string; titel: string }[];
+  moneybird: { id: string; naam: string; facturen: number }[];
+  fouten: { systeem: string; melding: string }[];
+};
+type KlantResultaat = { systeem: string; omschrijving: string; uitkomst: "verwijderd" | "overgeslagen" | "fout"; toelichting: string };
+
+function KlantVerwijderen({ adminKey }: { adminKey: string }) {
+  const [email, setEmail] = useState("");
+  const [gevonden, setGevonden] = useState<KlantGevonden | null>(null);
+  const [bevestiging, setBevestiging] = useState("");
+  const [resultaat, setResultaat] = useState<KlantResultaat[] | null>(null);
+  const [bezig, setBezig] = useState<"" | "zoeken" | "verwijderen">("");
+  const [fout, setFout] = useState("");
+
+  async function aanroepen(extra: Record<string, string>) {
+    const res = await fetch("/api/admin/klant-verwijderen", {
+      method: "POST",
+      headers: { "x-admin-key": adminKey, "Content-Type": "application/json" },
+      body: JSON.stringify({ email: email.trim(), ...extra }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || "Onbekende fout");
+    return data;
+  }
+
+  async function zoek() {
+    setBezig("zoeken"); setFout(""); setResultaat(null); setGevonden(null); setBevestiging("");
+    try {
+      const data = await aanroepen({});
+      setGevonden(data.gevonden);
+    } catch (err) {
+      setFout(err instanceof Error ? err.message : "Netwerkfout");
+    } finally {
+      setBezig("");
+    }
+  }
+
+  async function verwijder() {
+    setBezig("verwijderen"); setFout("");
+    try {
+      const data = await aanroepen({ bevestiging });
+      setResultaat(data.resultaat);
+      setGevonden(null);
+    } catch (err) {
+      setFout(err instanceof Error ? err.message : "Netwerkfout");
+    } finally {
+      setBezig("");
+    }
+  }
+
+  const aantal = gevonden ? gevonden.mollie.length + gevonden.notion.length + gevonden.moneybird.length : 0;
+  const bevestigd = bevestiging.trim().toLowerCase() === email.trim().toLowerCase() && email.trim() !== "";
+
+  return (
+    <section>
+      <h2 className="text-lg font-semibold text-white mb-1">Klant volledig verwijderen</h2>
+      <p className="text-white/40 text-sm mb-4">
+        Haalt een klant op e-mailadres uit Mollie, Notion en Moneybird. Je ziet eerst wat er gevonden wordt, en er wordt pas
+        iets verwijderd nadat je het adres nog eens hebt overgetypt.
+      </p>
+      <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10 space-y-4">
+        <div className="flex flex-col sm:flex-row gap-3">
+          <input type="email" value={email} onChange={(e) => { setEmail(e.target.value); setGevonden(null); setResultaat(null); }}
+            placeholder="E-mailadres van de klant"
+            className="flex-1 px-4 py-2.5 rounded-xl bg-white/5 border border-white/10 text-sm text-white placeholder-white/30 focus:outline-none focus:border-violet-500/50" />
+          <button onClick={zoek} disabled={!email.trim() || bezig !== ""}
+            className="px-5 py-2.5 rounded-xl bg-violet-600 hover:bg-violet-500 disabled:opacity-40 disabled:cursor-not-allowed text-white text-sm font-semibold transition-colors">
+            {bezig === "zoeken" ? "Zoeken..." : "Zoek klant"}
+          </button>
+        </div>
+        {fout && <p className="text-red-400 text-sm">{fout}</p>}
+
+        {gevonden && (
+          <div className="space-y-4">
+            {gevonden.fouten.map((f) => (
+              <p key={f.systeem} className="text-amber-400 text-sm">{f.systeem}: zoeken lukte niet ({f.melding}). Daar wordt niets verwijderd.</p>
+            ))}
+            {aantal === 0 ? (
+              <p className="text-white/50 text-sm">Niets gevonden voor dit adres.</p>
+            ) : (
+              <>
+                <div className="space-y-3 text-sm">
+                  {gevonden.mollie.map((k) => (
+                    <p key={k.id} className="text-white/70"><b className="text-white">Mollie:</b> {k.naam} <span className="font-mono text-white/30">{k.id}</span>
+                      {k.lopendeAbonnementen > 0 && <span className="text-amber-400"> · {k.lopendeAbonnementen} lopend abonnement wordt gestopt</span>}</p>
+                  ))}
+                  {gevonden.notion.map((r) => (
+                    <p key={r.id} className="text-white/70"><b className="text-white">Notion:</b> {r.titel || "(zonder naam)"} <span className="text-white/30">(naar de prullenbak)</span></p>
+                  ))}
+                  {gevonden.moneybird.map((c) => (
+                    <p key={c.id} className="text-white/70"><b className="text-white">Moneybird:</b> {c.naam}
+                      {c.facturen > 0
+                        ? <span className="text-amber-400"> · {c.facturen} factuur/facturen: moet 7 jaar bewaard blijven, blijft staan</span>
+                        : <span className="text-white/30"> (contact wordt verwijderd)</span>}</p>
+                  ))}
+                </div>
+                <p className="text-white/40 text-xs">Mollie bewaart betalingen die al gedaan zijn. Dat kan niet worden verwijderd.</p>
+                <div className="flex flex-col sm:flex-row gap-3">
+                  <input type="email" value={bevestiging} onChange={(e) => setBevestiging(e.target.value)}
+                    placeholder="Typ het e-mailadres over om te bevestigen"
+                    className="flex-1 px-4 py-2.5 rounded-xl bg-white/5 border border-red-500/30 text-sm text-white placeholder-white/30 focus:outline-none focus:border-red-500/60" />
+                  <button onClick={verwijder} disabled={!bevestigd || bezig !== ""}
+                    className="px-5 py-2.5 rounded-xl bg-red-600/80 hover:bg-red-500 disabled:opacity-40 disabled:cursor-not-allowed text-white text-sm font-semibold transition-colors">
+                    {bezig === "verwijderen" ? "Verwijderen..." : "Alles verwijderen"}
+                  </button>
+                </div>
+              </>
+            )}
+          </div>
+        )}
+
+        {resultaat && (
+          <div className="space-y-2 text-sm">
+            {resultaat.length === 0 && <p className="text-white/50">Er was niets om te verwijderen.</p>}
+            {resultaat.map((r, i) => (
+              <p key={i} className={r.uitkomst === "verwijderd" ? "text-emerald-400" : r.uitkomst === "overgeslagen" ? "text-amber-400" : "text-red-400"}>
+                {r.systeem}: {r.omschrijving} ({r.uitkomst}). <span className="text-white/40">{r.toelichting}</span>
+              </p>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
 function AdminInner() {
   const params = useSearchParams();
   const key = params.get("key");
@@ -406,6 +535,8 @@ function AdminInner() {
 
         {/* Abonnementen beheren / stoppen */}
         <AbonnementenBeheren adminKey={key ?? ""} />
+
+        <KlantVerwijderen adminKey={key ?? ""} />
 
         {/* n8n setup */}
         <section>
