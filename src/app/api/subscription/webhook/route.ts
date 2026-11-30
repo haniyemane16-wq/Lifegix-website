@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import createMollieClient from "@mollie/api-client";
 import { Resend } from "resend";
+import { bedragNL, escapeHtml, linkHtml } from "@/lib/bestelMails";
 
 export const dynamic = "force-dynamic";
 
@@ -128,13 +129,13 @@ export async function POST(req: NextRequest) {
       await resend.emails.send({
         from: "Lifegix Bestellingen <hanibal@lifegix.nl>",
         to: TO_EMAIL,
-        subject: `Maandelijkse incasso ontvangen — ${naam ?? "onbekend"}`,
+        subject: `Maandelijkse incasso ontvangen: ${(naam ?? "onbekend").replace(/[\r\n]+/g, " ")}`,
         html: `
           <div style="font-family:sans-serif;padding:24px;background:#0a0a0f;color:#ededed;border-radius:12px;">
             <h2 style="color:#22c55e;">Automatische incasso geslaagd</h2>
-            <p><strong>Naam:</strong> ${naam ?? "—"}</p>
-            <p><strong>Pakket:</strong> ${pakket ?? "—"}</p>
-            <p><strong>Bedrag:</strong> EUR ${payment.amount.value}</p>
+            <p><strong>Naam:</strong> ${escapeHtml(naam ?? "onbekend")}</p>
+            <p><strong>Pakket:</strong> ${escapeHtml(pakket ?? "onbekend")}</p>
+            <p><strong>Bedrag:</strong> ${bedragNL(payment.amount.value)}</p>
             <p style="color:#9ca3af;font-size:13px;">Payment ID: ${id}</p>
           </div>
         `,
@@ -178,18 +179,18 @@ export async function POST(req: NextRequest) {
           to: email,
           replyTo: TO_EMAIL,
           subject: isDefinitief
-            ? "Belangrijk: je website wordt offline gehaald — LifeGix"
-            : "Automatische incasso mislukt — LifeGix",
+            ? "Belangrijk: je website wordt offline gehaald"
+            : "Je automatische incasso is mislukt",
           html: isDefinitief
             ? `
               <div style="font-family:sans-serif;max-width:600px;margin:0 auto;padding:24px;background:#0a0a0f;color:#ededed;border-radius:12px;">
                 <h2 style="color:#ef4444;">Je website wordt offline gehaald</h2>
-                <p>Beste ${naam},</p>
-                <p>De automatische incasso van <strong>€${payment.amount.value}</strong> voor je abonnement bij LifeGix is voor de <strong>tweede keer mislukt</strong>.</p>
+                <p>Beste ${escapeHtml(naam ?? "klant")},</p>
+                <p>De automatische incasso van <strong>${bedragNL(payment.amount.value)}</strong> voor je abonnement bij LifeGix is voor de <strong>tweede keer mislukt</strong>.</p>
                 <p>Zoals vermeld in onze algemene voorwaarden (Artikel 5b) wordt je website per direct offline gehaald totdat de betaling is voldaan.</p>
                 <div style="margin:20px 0;padding:16px;background:#1a1a2e;border-radius:8px;border-left:3px solid #ef4444;">
                   <p style="margin:0;"><strong>Wat kun je doen?</strong></p>
-                  <p style="margin:8px 0 0 0;">Neem direct contact op via <a href="mailto:${TO_EMAIL}" style="color:#a78bfa;">${TO_EMAIL}</a>. Na ontvangst van de betaling zetten we je website direct weer online.</p>
+                  <p style="margin:8px 0 0 0;">Neem direct contact op via ${linkHtml(`mailto:${TO_EMAIL}`, TO_EMAIL)}. Na ontvangst van de betaling zetten we je website direct weer online.</p>
                 </div>
                 <p style="margin-top:24px;font-size:12px;color:#4b5563;">LifeGix · Warnsveld · KvK 98120336</p>
               </div>
@@ -197,13 +198,13 @@ export async function POST(req: NextRequest) {
             : `
               <div style="font-family:sans-serif;max-width:600px;margin:0 auto;padding:24px;background:#0a0a0f;color:#ededed;border-radius:12px;">
                 <h2 style="color:#f59e0b;">Automatische incasso mislukt</h2>
-                <p>Beste ${naam},</p>
-                <p>De automatische incasso van <strong>€${payment.amount.value}</strong> voor je abonnement bij LifeGix kon helaas niet worden verwerkt.</p>
+                <p>Beste ${escapeHtml(naam ?? "klant")},</p>
+                <p>De automatische incasso van <strong>${bedragNL(payment.amount.value)}</strong> voor je abonnement bij LifeGix kon helaas niet worden verwerkt.</p>
                 <p>Dit kan komen door onvoldoende saldo of een geblokkeerde machtiging. Mollie probeert het bedrag automatisch opnieuw af te schrijven.</p>
                 <div style="margin:20px 0;padding:16px;background:#1a1a2e;border-radius:8px;border-left:3px solid #f59e0b;">
-                  <p style="margin:0;color:#f59e0b;font-size:13px;">⚠️ Let op: bij een tweede mislukte incasso wordt je website offline gehaald conform onze algemene voorwaarden.</p>
+                  <p style="margin:0;color:#f59e0b;font-size:13px;">Let op: bij een tweede mislukte incasso wordt je website offline gehaald conform onze algemene voorwaarden.</p>
                 </div>
-                <p>Problemen? Neem contact op via <a href="mailto:${TO_EMAIL}" style="color:#a78bfa;">${TO_EMAIL}</a>.</p>
+                <p>Problemen? Neem contact op via ${linkHtml(`mailto:${TO_EMAIL}`, TO_EMAIL)}.</p>
                 <p style="margin-top:24px;font-size:12px;color:#4b5563;">LifeGix · Warnsveld · KvK 98120336</p>
               </div>
             `,
@@ -218,13 +219,13 @@ export async function POST(req: NextRequest) {
       await resend.emails.send({
         from: "Lifegix Bestellingen <hanibal@lifegix.nl>",
         to: TO_EMAIL,
-        subject: `${isDefinitief ? "🚫 2e mislukking — website offline" : "⚠️ Incasso mislukt"} — ${naam ?? "onbekend"}`,
+        subject: `${isDefinitief ? "🚫 2e mislukking, website offline" : "⚠️ Incasso mislukt"}: ${(naam ?? "onbekend").replace(/[\r\n]+/g, " ")}`,
         html: `
           <div style="font-family:sans-serif;padding:24px;background:#0a0a0f;color:#ededed;border-radius:12px;">
-            <h2 style="color:${isDefinitief ? "#ef4444" : "#f59e0b"};">${isDefinitief ? "🚫 2e mislukte incasso — zet website offline" : "⚠️ Incasso mislukt (1e keer)"}</h2>
-            <p><strong>Naam:</strong> ${naam ?? "—"}</p>
-            <p><strong>Pakket:</strong> ${pakket ?? "—"}</p>
-            <p><strong>Bedrag:</strong> EUR ${payment.amount.value}</p>
+            <h2 style="color:${isDefinitief ? "#ef4444" : "#f59e0b"};">${isDefinitief ? "🚫 2e mislukte incasso: zet website offline" : "⚠️ Incasso mislukt (1e keer)"}</h2>
+            <p><strong>Naam:</strong> ${escapeHtml(naam ?? "onbekend")}</p>
+            <p><strong>Pakket:</strong> ${escapeHtml(pakket ?? "onbekend")}</p>
+            <p><strong>Bedrag:</strong> ${bedragNL(payment.amount.value)}</p>
             <p><strong>Aantal mislukkingen:</strong> ${failureCount}</p>
             ${isDefinitief
               ? `<p style="color:#ef4444;"><strong>Actie vereist:</strong> Zet de website handmatig offline. Klant heeft een officiële waarschuwingsmail ontvangen.</p>`

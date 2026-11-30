@@ -128,18 +128,18 @@ export default function WaaromLifeGixPage() {
           </div>
         </section>
 
-        {/* Eerlijk startersaanbod */}
+        {/* Introductieaanbod */}
         <section className="py-16 px-6">
           <div className="max-w-3xl mx-auto">
             <div className="p-8 rounded-2xl bg-white/[0.03] border border-white/10 text-center">
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-violet-500/10 border border-violet-500/20 text-violet-300 text-xs font-medium mb-5">
                 <span className="w-1.5 h-1.5 rounded-full bg-violet-400 animate-pulse" />
-                Net begonnen
+                Introductieaanbod
               </div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">Eerlijk: ik ben net gestart</h2>
+              <h2 className="text-2xl sm:text-3xl font-bold text-white mb-4">Jij krijgt mijn volledige aandacht</h2>
               <p className="text-white/60 leading-relaxed max-w-xl mx-auto">
-                LifeGix is nieuw. Dat betekent dat ik geen jarenlange reviewlijst kan tonen — maar wél
-                dat jij als een van mijn eerste klanten een scherpe prijs en mijn volledige aandacht krijgt.
+                Ik kan nog geen lange lijst met reviews laten zien. Wat ik wel kan bieden: een scherpe
+                introductieprijs en mijn volledige aandacht voor jouw project.
                 Tevreden? Dan bouwen we samen aan mijn portfolio en reviews.
               </p>
               <Link href="/#contact" className="inline-block mt-7 px-7 py-3.5 rounded-xl bg-violet-600 hover:bg-violet-500 font-semibold text-sm transition-colors">
