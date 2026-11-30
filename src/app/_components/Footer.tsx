@@ -1,4 +1,5 @@
 import Link from "next/link";
+import LogoMark from "./LogoMark";
 
 const kolommen = [
   {
@@ -26,8 +27,9 @@ export default function Footer() {
     <footer className="border-t border-white/[0.06] mt-auto">
       <div className="max-w-6xl mx-auto px-6 py-12 grid gap-10 sm:grid-cols-2 md:grid-cols-4">
         <div className="md:col-span-2">
-          <Link href="/" className="text-xl font-bold tracking-tight hover:opacity-80 transition-opacity">
-            <span className="text-white">Life</span><span className="text-violet-400">gix</span>
+          <Link href="/" className="inline-flex items-center gap-2.5 text-xl font-bold tracking-tight hover:opacity-80 transition-opacity">
+            <LogoMark className="h-5 w-5" />
+            <span><span className="text-white">Life</span><span className="text-violet-400">gix</span></span>
           </Link>
           <p className="mt-3 text-sm text-white/45 max-w-xs leading-relaxed">
             Websites en AI-automatisering voor lokale ondernemers. Persoonlijk, snel en voor een eerlijke prijs.

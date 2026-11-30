@@ -25,17 +25,25 @@ Naast de paarse kernkleuren hierboven staan er in het Canva-merkmateriaal van Li
 
 ## Logo
 
-Tekst-logo: **Life** (wit) + **gix** (violet), vetgedrukt, geen apart beeldmerk — zie `/src/app/_components/Navbar.tsx`.
-Favicon: "LG"-monogram in violet op donkere achtergrond — zie `/public/favicon.svg`.
+Beeldmerk: een **L van 3 × 3 blokken** met een paars vierkant in de hoek rechtsboven. De balk van de L, de voet, het vierkant en beide gaten zijn precies 1 blok groot (33,33% van de breedte), zodat het gat links en het gat onder altijd even groot zijn. Het vierkant heeft de merkkleur `#a78bfa`, de L is `#ededed` op donker of `#0a0a0f` op licht.
+
+Naamlogo: beeldmerk + **Life** (wit) + **gix** (violet) in Geist Sans Bold (letters als vectorpad, dus zonder lettertype te gebruiken). In de site staat het beeldmerk in `/src/app/_components/LogoMark.tsx`, gebruikt in `Navbar.tsx` en `Footer.tsx`.
+
+Favicon: het beeldmerk op donkere achtergrond, zie `/public/favicon.svg`, `/src/app/favicon.ico` en `/src/app/apple-icon.png`.
+
+Richtlijnen: laat rondom het beeldmerk minstens 1 blok vrij. Gebruik het beeldmerk niet kleiner dan 16 pixels. Voor een profielfoto (rond uitgesneden) neemt het merk ongeveer 54% van het vlak in.
 
 ### Bestanden in deze map
 
-- `logo-icon-dark.png` (512×512) — vierkant, donkere achtergrond. Gebruik: profielfoto's op donkere/transparante achtergronden, social media avatar.
-- `logo-icon-light.png` (512×512) — vierkant, witte achtergrond. Gebruik: **Google Bedrijfsprofiel, documenten, plekken met witte achtergrond.**
-- `logo-wordmark-dark.png` (1200×360) — volledige "Lifegix"-naam, donkere achtergrond. Gebruik: headers, presentaties.
-- `logo-wordmark-transparent.png` (1200×360) — volledige naam, transparante achtergrond. Gebruik: overlay op foto's, e-mailhandtekening, documenten.
+SVG is de bron; PNG is een export daarvan.
 
-Gegenereerd met DejaVu Sans Bold (vergelijkbaar met de Geist-font die de site gebruikt). Voor een pixel-perfecte match met de site kan dit later vervangen worden door een export met het echte Geist-lettertype.
+- `logo-mark.svg` / `logo-mark-light.svg`: alleen het beeldmerk, transparant (lichte of donkere L).
+- `logo-icon-dark.svg` / `.png` (512×512): beeldmerk op een vlak donker vierkant. Gebruik: profielfoto's (WhatsApp, social media).
+- `logo-icon-light.svg` / `.png` (512×512): idem op wit. Gebruik: Google Bedrijfsprofiel, documenten.
+- `logo-wordmark-dark.svg` / `.png` (1200×360): beeldmerk + naam op donker. Gebruik: headers, presentaties.
+- `logo-wordmark-transparent.svg` / `.png`: beeldmerk + naam met lichte tekst, transparant. Gebruik: over foto's of donkere vlakken.
+- `logo-wordmark-light.svg` / `.png`: beeldmerk + naam met donkere tekst op wit.
+- `logo-wordmark-transparent-dark-text.svg`: beeldmerk + naam met donkere tekst, transparant. Gebruik: e-mailhandtekening, documenten.
 
 ## Lettertype
 
