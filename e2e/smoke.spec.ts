@@ -19,9 +19,9 @@ test("privacy- en voorwaardenpagina's zijn bereikbaar", async ({ page }) => {
   expect(voorwaarden?.status()).toBe(200);
 });
 
-test("kapsalon davines demo laadt", async ({ page }) => {
+test("kapsalon demo (Kapsalon Mirte) laadt", async ({ page }) => {
   await page.goto("/demo/kapsalon");
-  await expect(page).toHaveTitle(/Kapsalon Davines/);
+  await expect(page).toHaveTitle(/Kapsalon Mirte/);
 });
 
 test("kapsalon chatbot API beantwoordt een normale vraag", async ({ request }) => {
@@ -44,5 +44,5 @@ test("subdomein kapsalondavines.lifegix.nl routeert naar de juiste pagina", asyn
   // waardoor de chatbot daar volledig stuk was (404).
   const res = await page.goto("https://kapsalondavines.lifegix.nl/");
   expect(res?.status()).toBe(200);
-  await expect(page).toHaveTitle(/Kapsalon Davines/);
+  await expect(page).toHaveTitle(/Kapsalon Mirte/);
 });
