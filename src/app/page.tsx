@@ -537,9 +537,9 @@ function ContactSection() {
 /* ─── Eerste klanten ─────────────────────────────────────── */
 function EersteKlanten() {
   const voordelen = [
-    { titel: "Scherpe startersprijs", tekst: "Als een van mijn eerste klanten krijg je een extra voordelige prijs — in ruil voor je eerlijke feedback." },
-    { titel: "Persoonlijke aandacht", tekst: "Ik heb nu volop tijd om jouw project tot in de puntjes te verzorgen. Jij krijgt mijn volledige focus." },
-    { titel: "Samen opbouwen", tekst: "Tevreden? Dan mag jouw bedrijf met een review in mijn portfolio — zo groeien we samen." },
+    { titel: "Scherpe introductieprijs", tekst: "Tijdens het introductieaanbod krijg je een extra voordelige prijs, in ruil voor je eerlijke feedback." },
+    { titel: "Persoonlijke aandacht", tekst: "Ik heb volop tijd om jouw project tot in de puntjes te verzorgen. Jij krijgt mijn volledige focus." },
+    { titel: "Samen opbouwen", tekst: "Tevreden? Dan mag jouw bedrijf met een review in mijn portfolio. Zo groeien we samen." },
   ];
   return (
     <section className="py-24 px-6 relative overflow-hidden"
@@ -550,10 +550,10 @@ function EersteKlanten() {
       </div>
       <div className="max-w-4xl mx-auto relative">
         <div className="text-center mb-12">
-          <p className="text-emerald-400 text-sm font-medium tracking-widest uppercase mb-3">Net begonnen</p>
+          <p className="text-emerald-400 text-sm font-medium tracking-widest uppercase mb-3">Introductieaanbod</p>
           <h2 className="text-3xl sm:text-4xl font-bold text-white">Word een van mijn eerste klanten</h2>
           <p className="mt-4 text-white/50 max-w-xl mx-auto">
-            LifeGix is een frisse start. Dat betekent: scherpe prijzen, volledige aandacht en een ondernemer die er alles aan doet om jou tevreden te maken.
+            Bij LifeGix werk je rechtstreeks met mij. Dat betekent: scherpe prijzen, volledige aandacht en een ondernemer die er alles aan doet om jou tevreden te maken.
           </p>
         </div>
         <div className="grid md:grid-cols-3 gap-5">
