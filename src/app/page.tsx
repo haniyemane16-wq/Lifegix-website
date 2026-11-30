@@ -32,6 +32,17 @@ export default function Home() {
 function Hero() {
   return (
     <section className="relative flex flex-col items-center justify-center min-h-screen px-6 pt-24 pb-16 text-center overflow-hidden">
+      {/* Achtergrondfoto met donkere laag, zodat de tekst goed leesbaar blijft */}
+      <Image
+        src="/home/hero-bureau.webp"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover object-center scale-110 blur-[7px] opacity-70"
+      />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#0a0a0f]/55 via-[#0a0a0f]/55 to-[#0a0a0f]" />
+
       {/* Background glows */}
       <div className="absolute inset-0 pointer-events-none">
         <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] rounded-full"
@@ -52,7 +63,7 @@ function Hero() {
         </span>
       </h1>
 
-      <p className="animate-fade-in-up animation-delay-400 mt-6 max-w-xl text-white/55 text-lg leading-relaxed">
+      <p className="animate-fade-in-up animation-delay-400 mt-6 max-w-xl text-white/75 text-lg leading-relaxed">
         Professionele websites, slimme chatbots en automatisering — binnen 1–2 weken live, zodat jij je kunt focussen op ondernemen.
       </p>
 
@@ -66,7 +77,7 @@ function Hero() {
       </div>
 
       {/* Social proof balk */}
-      <div className="animate-fade-in-up animation-delay-600 mt-14 flex flex-col sm:flex-row items-center gap-4 sm:gap-8 text-sm text-white/35">
+      <div className="animate-fade-in-up animation-delay-600 mt-14 flex flex-col sm:flex-row items-center gap-4 sm:gap-8 text-sm text-white/60">
         <div className="flex items-center gap-1.5">
           <svg className="w-4 h-4 text-emerald-400" fill="none" viewBox="0 0 16 16">
             <path d="M3 8l3.5 3.5L13 4.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
