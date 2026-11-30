@@ -21,7 +21,7 @@ export default function RestaurantNavbar() {
               De Waag
             </span>
             <span style={{ display: "block", fontSize: "0.6rem", letterSpacing: "0.22em", color: "#c9a96e", textTransform: "uppercase", marginTop: "-2px" }}>
-              Zutphen · Est. 2004
+              Zutphen · Sinds 2004
             </span>
           </div>
         </Link>
@@ -41,7 +41,7 @@ export default function RestaurantNavbar() {
           </a>
 
           {/* Hamburger */}
-          <button onClick={() => setOpen((o) => !o)} className="md:hidden flex flex-col justify-center gap-1.5 w-8 h-8" style={{ touchAction: "manipulation" }} aria-label="Menu">
+          <button onClick={() => setOpen((o) => !o)} className="md:hidden flex flex-col justify-center gap-1.5 w-8 h-8" style={{ touchAction: "manipulation" }} aria-label="Menu" aria-expanded={open}>
             <span style={{ display: "block", height: "1px", background: "#c9a96e", transition: "transform 0.3s", transform: open ? "rotate(45deg) translate(4px, 4px)" : "none" }} />
             <span style={{ display: "block", height: "1px", background: "#c9a96e", transition: "opacity 0.3s", opacity: open ? 0 : 1 }} />
             <span style={{ display: "block", height: "1px", background: "#c9a96e", transition: "transform 0.3s", transform: open ? "rotate(-45deg) translate(4px, -4px)" : "none" }} />
@@ -61,7 +61,7 @@ export default function RestaurantNavbar() {
           <div style={{ padding: "16px 24px 0" }}>
             <a href="#reserveren" onClick={() => setOpen(false)}
               style={{ display: "block", textAlign: "center", padding: "14px", background: "#c9a96e", color: "#0f0a06", fontSize: "0.78rem", letterSpacing: "0.18em", textTransform: "uppercase", fontWeight: 600, textDecoration: "none", touchAction: "manipulation" }}>
-              Reserveer tafel
+              Reserveer een tafel
             </a>
           </div>
         </div>

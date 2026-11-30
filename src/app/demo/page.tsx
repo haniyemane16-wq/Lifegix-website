@@ -5,9 +5,9 @@ import Footer from "../_components/Footer";
 import DemoZoeker from "./DemoZoeker";
 
 export const metadata: Metadata = {
-  title: "Demo's — Bekijk voorbeeldwebsites van LifeGix",
+  title: "Demo's | Bekijk voorbeeldwebsites van LifeGix",
   description:
-    "Bekijk werkende voorbeeldwebsites van LifeGix. Zoek op bedrijfsnaam of branche en zie hoe uw website eruit kan zien — live binnen 1–2 weken.",
+    "Bekijk werkende voorbeeldwebsites van LifeGix. Zoek op bedrijfsnaam of branche en zie hoe jouw website eruit kan zien. Live binnen 1–2 weken.",
 };
 
 export default function DemoOverzichtPage() {
@@ -25,13 +25,13 @@ export default function DemoOverzichtPage() {
           <div className="max-w-4xl mx-auto relative">
             <p className="text-violet-400 text-sm font-medium tracking-widest uppercase mb-4">Demo&apos;s</p>
             <h1 className="text-4xl sm:text-5xl font-bold leading-tight tracking-tight mb-6">
-              Zo kan uw website<br />
+              Zo kan jouw website<br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-violet-400 to-purple-300">
                 eruitzien
               </span>
             </h1>
             <p className="text-white/60 text-lg max-w-2xl mx-auto">
-              Werkende voorbeeldwebsites, gebouwd door LifeGix. Zoek uw bedrijfsnaam of kijk rond bij andere branches.
+              Werkende voorbeeldwebsites, gebouwd door LifeGix. Zoek je bedrijfsnaam of kijk rond bij andere branches.
             </p>
           </div>
         </section>
@@ -44,7 +44,7 @@ export default function DemoOverzichtPage() {
         {/* CTA */}
         <section className="px-6 pb-24">
           <div className="max-w-4xl mx-auto text-center rounded-2xl border border-violet-500/20 bg-violet-500/10 py-12 px-8">
-            <h2 className="text-2xl sm:text-3xl font-bold mb-3">Zoiets voor uw bedrijf?</h2>
+            <h2 className="text-2xl sm:text-3xl font-bold mb-3">Zoiets voor jouw bedrijf?</h2>
             <p className="text-white/60 mb-8 max-w-xl mx-auto">
               Binnen 1–2 weken live, voor een eerlijke MKB-prijs. Bel of app, dan laat ik zien wat er kan.
             </p>

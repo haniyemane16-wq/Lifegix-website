@@ -28,8 +28,8 @@ export default function DienstenPage() {
         <div className="text-center mb-14">
           <p className="text-xs tracking-[0.3em] uppercase text-[#e0a58c] mb-4">Prijslijst</p>
           <h1 className="font-serif text-4xl text-[#f3e9e4]">Diensten &amp; prijzen</h1>
-          <p className="mt-4 text-[#f3e9e4]/45 max-w-md mx-auto">
-            Heldere prijzen, geen verrassingen. Twijfel je wat het beste bij je past? Vraag het gerust bij het maken van je afspraak.
+          <p className="mt-4 text-[#f3e9e4]/60 max-w-md mx-auto">
+            Dit zijn onze prijzen. Twijfel je wat bij je past? Vraag het bij het maken van je afspraak.
           </p>
         </div>
 
@@ -37,7 +37,7 @@ export default function DienstenPage() {
           {CATEGORIEEN.map((cat) => (
             <div key={cat.naam}>
               <h2 className="font-serif text-xl text-[#e0a58c] mb-5">{cat.naam}</h2>
-              <div className="border border-[#e0a58c]/12 rounded-2xl overflow-hidden">
+              <div className="border border-[#e0a58c]/12 rounded-lg overflow-hidden">
                 {cat.items.map((item, i) => (
                   <div
                     key={item.naam}
@@ -55,7 +55,7 @@ export default function DienstenPage() {
         </div>
 
         <div className="mt-14 text-center">
-          <a href="tel:+31575570701" className="inline-block px-8 py-3.5 rounded-full bg-[#e0a58c] text-[#1b1113] text-xs tracking-widest uppercase font-bold hover:bg-[#e8b8a2] transition-colors">
+          <a href="tel:+31575123456" className="inline-block px-8 py-3.5 rounded-full bg-[#e0a58c] text-[#1b1113] text-xs tracking-widest uppercase font-bold hover:bg-[#e8b8a2] transition-colors">
             Maak een afspraak
           </a>
         </div>

@@ -17,7 +17,7 @@ export function isValidAdminKey(key: string | null | undefined): boolean {
   return matchesEnvKey(key, "ADMIN_KEY");
 }
 
-// Eigen, aparte sleutel voor het Kapsalon Davines-eigenaarportaal
+// Eigen, aparte sleutel voor het Kapsalon Mirte-eigenaarportaal
 // (/demo/kapsalon-eigenaar). Bewust losgekoppeld van ADMIN_KEY: dat is
 // Hanibals eigen bedrijfssleutel (abonnementen stoppen, review-mails
 // versturen, enz.) en die geef je nooit aan een klant. Een klant krijgt

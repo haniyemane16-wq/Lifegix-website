@@ -19,7 +19,7 @@ export default function Navbar() {
       <div className="max-w-6xl mx-auto px-6 h-[68px] flex items-center justify-between gap-4">
         <Link href="/demo/kapsalon" className="shrink-0" onClick={() => setOpen(false)}>
           <span className="font-serif text-lg tracking-wide text-[#f3e9e4]">Kapsalon</span>{" "}
-          <span className="font-serif text-lg tracking-wide text-[#e0a58c]">Davines</span>
+          <span className="font-serif text-lg tracking-wide text-[#e0a58c]">Mirte</span>
         </Link>
 
         <nav className="hidden md:flex items-center gap-7">
@@ -36,13 +36,13 @@ export default function Navbar() {
 
         <div className="flex items-center gap-3">
           <a
-            href="tel:+31575570701"
+            href="tel:+31575123456"
             className="hidden sm:inline-block shrink-0 text-xs tracking-widest uppercase font-semibold px-5 py-2.5 rounded-full bg-[#e0a58c] text-[#1b1113] hover:bg-[#e8b8a2] transition-colors"
           >
             Bel voor afspraak
           </a>
 
-          {/* Hamburger — alleen zichtbaar onder md */}
+          {/* Hamburger, alleen zichtbaar onder md */}
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
@@ -80,7 +80,7 @@ export default function Navbar() {
             </Link>
           ))}
           <a
-            href="tel:+31575570701"
+            href="tel:+31575123456"
             onClick={() => setOpen(false)}
             className="mt-3 text-center text-xs tracking-widest uppercase font-semibold px-5 py-3 rounded-full bg-[#e0a58c] text-[#1b1113]"
           >

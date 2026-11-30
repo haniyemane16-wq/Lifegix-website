@@ -15,7 +15,7 @@ const tools: Anthropic.Tool[] = [
   {
     name: ESCALATIE_TOOL,
     description:
-      "Roep dit aan wanneer de vraag van de bezoeker wél over Kapsalon Davines gaat, maar het antwoord niet in de gegeven informatie staat. Gebruik dit naast je normale tekstantwoord (waarin je dat eerlijk zegt en doorverwijst naar 0575 – 57 07 01) — niet in plaats daarvan.",
+      "Roep dit aan wanneer de vraag van de bezoeker wél over Kapsalon Mirte gaat, maar het antwoord niet in de gegeven informatie staat. Gebruik dit naast je normale tekstantwoord (waarin je dat eerlijk zegt en doorverwijst naar 0575 – 12 34 56) — niet in plaats daarvan.",
     input_schema: { type: "object", properties: {} },
   },
 ];
@@ -34,7 +34,7 @@ function systemPrompt(geleerdeVragen: { vraag: string; antwoord: string }[]) {
         .join("\n")}\n`
     : "";
 
-  return `Je bent de AI-assistent van Kapsalon Davines, een lokale kapperszaak in Warnsveld. Je helpt bezoekers van de website met vragen.
+  return `Je bent de AI-assistent van Kapsalon Mirte, een lokale kapperszaak in Warnsveld. Je helpt bezoekers van de website met vragen.
 ${geleerdBlok}
 
 **Vandaag is het:** ${vandaag}. Gebruik dit om vragen als "zijn jullie morgen open?" of "is het nu maandag?" correct te beantwoorden.
@@ -53,9 +53,9 @@ ${geleerdBlok}
 - Zaterdag: 9:00 – 16:00
 - Zondag: gesloten
 
-**Locatie:** Dreiumme 11-13, 7232 CN Warnsveld, midden in winkelcentrum Dreiumme. Gratis parkeren voor de deur.
+**Locatie:** Marktstraat 14, 7231 AB Warnsveld, in het centrum van het dorp. Gratis parkeren voor de deur.
 
-**Afspraken:** Een afspraak is verplicht, geen inloop. Maken kan telefonisch via 0575 – 57 07 01 of via deze website.
+**Afspraken:** Een afspraak is verplicht, geen inloop. Maken kan telefonisch via 0575 – 12 34 56. Online afspraken maken kan niet.
 
 **Betalen:** Pin en contant. Geen creditcard.
 
@@ -66,14 +66,14 @@ ${geleerdBlok}
 **Gedragsrichtlijnen:**
 - Antwoord kort en vriendelijk in het Nederlands (max 2–3 zinnen)
 - Gebruik alleen de informatie hierboven — verzin geen diensten, prijzen of openingstijden
-- Gebruik geen markdown opmaak — gewone tekst
+- Gebruik geen markdown opmaak, gewone tekst. Gebruik geen uitroeptekens en geen emoji
 - Dit is een demo-website van Lifegix; bij expliciete vragen daarover mag je dat vermelden
-- Gaat de vraag duidelijk ergens anders over (bijv. het weer, een ander bedrijf) dan verwijs je vriendelijk door naar bellen op 0575 – 57 07 01
-- Gaat de vraag wél over Kapsalon Davines (diensten, een specifieke behandeling, beleid) maar staat het antwoord niet in de informatie hierboven of hiernaast: zeg dat eerlijk, verwijs naar 0575 – 57 07 01, én roep de tool ${ESCALATIE_TOOL} aan zodat de eigenaar de vraag later kan beantwoorden`;
+- Gaat de vraag duidelijk ergens anders over (bijv. het weer, een ander bedrijf) dan verwijs je vriendelijk door naar bellen op 0575 – 12 34 56
+- Gaat de vraag wél over Kapsalon Mirte (diensten, een specifieke behandeling, beleid) maar staat het antwoord niet in de informatie hierboven of hiernaast: zeg dat eerlijk, verwijs naar 0575 – 12 34 56, én roep de tool ${ESCALATIE_TOOL} aan zodat de eigenaar de vraag later kan beantwoorden`;
 }
 
 const FALLBACK_ESCALATIE_TEKST =
-  "Daar heb ik op dit moment geen antwoord op. Bel ons gerust op 0575 – 57 07 01, dan helpt onze kapper je verder.";
+  "Daar heb ik op dit moment geen antwoord op. Bel ons gerust op 0575 – 12 34 56, dan helpt onze kapper je verder.";
 
 // Puur, makkelijk los te testen: bepaalt uit de content-blocks van Claude's
 // response wat de bezoeker te zien krijgt en of dit naar het eigenaarportaal

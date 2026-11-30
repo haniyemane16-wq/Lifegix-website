@@ -2,6 +2,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import LogoMark from "./LogoMark";
 
 // Anker-links zijn absoluut (/#…) zodat ze ook vanaf subpagina's werken.
 const navLinks = [
@@ -19,8 +20,9 @@ export default function Navbar() {
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 border-b border-white/5 bg-[#0a0a0f]/95 sm:bg-[#0a0a0f]/80 sm:backdrop-blur-md [transform:translateZ(0)] [-webkit-backface-visibility:hidden]">
       <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-        <Link href="/" className="text-xl font-bold tracking-tight hover:opacity-80 transition-opacity">
-          <span className="text-white">Life</span><span className="text-violet-400">gix</span>
+        <Link href="/" className="flex items-center gap-2.5 text-xl font-bold tracking-tight hover:opacity-80 transition-opacity">
+          <LogoMark className="h-5 w-5" />
+          <span><span className="text-white">Life</span><span className="text-violet-400">gix</span></span>
         </Link>
         <div className="hidden md:flex items-center gap-8 text-sm text-white/60">
           {navLinks.map((l) => (

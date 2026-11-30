@@ -3,8 +3,8 @@ import ZorgNavbarClient from "./ZorgNavbar";
 
 export const metadata = {
   robots: { index: false, follow: false },
-  title: "FysioFit Zutphen — Fysiotherapie | Afspraak binnen 2 dagen · Demo door LifeGix",
-  description: "Fysiotherapiepraktijk FysioFit in Zutphen. Vergoed door zorgverzekeraar. Afspraak binnen 2 dagen. 9.6/10 op Zorgkaart. BIG-geregistreerd.",
+  title: "FysioFit Zutphen: fysiotherapie, afspraak binnen 2 dagen | Demo door LifeGix",
+  description: "Fysiotherapiepraktijk FysioFit aan de Deventerweg in Zutphen. BIG-geregistreerd. Meestal binnen 2 werkdagen een eerste afspraak, geen verwijzing nodig.",
 };
 
 const C = {
@@ -29,87 +29,60 @@ export default function ZorgDemoPage() {
       <ZorgFooter />
       <div className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full text-xs pointer-events-none select-none"
         style={{ background: "#ffffff", color: "#374151", border: "1px solid #e5e7eb", boxShadow: "0 2px 8px rgba(0,0,0,0.15)", whiteSpace: "nowrap" }}>
-        Demo door <span style={{ color: "#7c3aed", fontWeight: 700 }}>Lifegix</span> — niet een echte website
+        Demo door <span style={{ color: "#7c3aed", fontWeight: 700 }}>Lifegix</span>, niet een echte website
       </div>
     </main>
   );
 }
 
-function ZorgNavbar() {
-  return (
-    <header className="sticky top-0 z-50" style={{ background: C.bg, borderBottom: `1px solid ${C.border}` }}>
-      <div className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
-        <div className="flex items-center gap-3">
-          <div className="w-8 h-8 rounded-lg flex items-center justify-center" style={{ background: C.accentLicht }}>
-            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
-              <path d="M9 2v14M2 9h14" stroke={C.accent} strokeWidth="2" strokeLinecap="round"/>
-            </svg>
-          </div>
-          <div>
-            <span className="font-bold text-sm" style={{ color: C.tekst }}>FysioFit</span>
-            <span className="text-sm" style={{ color: C.tekstMid }}> Zutphen</span>
-          </div>
-        </div>
-        <nav className="hidden md:flex items-center gap-8">
-          {["Behandelingen", "Vergoeding", "Team", "Contact"].map((l) => (
-            <a key={l} href={`#${l.toLowerCase()}`} className="text-sm" style={{ color: C.tekstMid, touchAction: "manipulation" }}>{l}</a>
-          ))}
-        </nav>
-        <a href="#afspraak" className="px-5 py-2.5 rounded-lg text-sm font-semibold text-white"
-          style={{ background: C.accent, touchAction: "manipulation" }}>
-          Afspraak maken
-        </a>
-      </div>
-    </header>
-  );
-}
-
 function Hero() {
+  const kort = [
+    { l: "Eerste afspraak", w: "Meestal binnen 2 werkdagen" },
+    { l: "Verwijzing", w: "Niet nodig" },
+    { l: "Tarief", w: "€47 per sessie" },
+    { l: "Openingstijden", w: "Ma–Vr 08:00–18:00" },
+  ];
   return (
-    <section style={{ background: C.bgZacht }} className="py-20 px-6">
-      <div className="max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+    <section style={{ background: C.bgZacht }} className="py-16 sm:py-20 px-6">
+      <div className="max-w-6xl mx-auto grid lg:grid-cols-[1.4fr_1fr] gap-12 items-center">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold mb-6"
-            style={{ background: C.groenLicht, color: C.groen, border: `1px solid ${C.groen}30` }}>
-            <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: C.groen }} />
-            Nieuwe patiënten welkom · Afspraak binnen 2 dagen
-          </div>
+          <p className="inline-flex items-center gap-2 text-sm font-medium mb-5" style={{ color: C.groen }}>
+            <span className="w-1.5 h-1.5 rounded-full" style={{ background: C.groen }} />
+            Nieuwe patiënten welkom
+          </p>
           <h1 className="text-4xl sm:text-5xl font-bold leading-tight mb-6" style={{ color: C.tekst }}>
-            Beweeg pijnvrij.<br />
-            <span style={{ color: C.accent }}>Leef beter.</span>
+            Fysiotherapie aan de Deventerweg in Zutphen
           </h1>
-          <p className="text-lg leading-relaxed mb-8" style={{ color: C.tekstMid }}>
-            Persoonlijke fysiotherapie in Zutphen. Rugklachten, sportblessures en revalidatie — vergoed door uw zorgverzekeraar.
+          <p className="text-lg leading-relaxed mb-8 max-w-xl" style={{ color: C.tekstMid }}>
+            Wij behandelen rugklachten, nekklachten, sportblessures en bekkenklachten, en begeleiden u na een operatie. U heeft geen verwijzing nodig.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 mb-8">
-            <a href="#afspraak" className="px-7 py-4 rounded-xl text-white font-semibold text-center"
+            <a href="#afspraak" className="px-7 py-4 rounded-lg text-white font-semibold text-center"
               style={{ background: C.accent, touchAction: "manipulation" }}>
-              Maak een afspraak →
+              Maak een afspraak
             </a>
-            <a href="tel:0575123456" className="px-7 py-4 rounded-xl font-semibold text-center"
+            <a href="tel:0575123456" className="px-7 py-4 rounded-lg font-semibold text-center"
               style={{ background: C.bg, color: C.tekst, border: `1px solid ${C.border}`, touchAction: "manipulation" }}>
-              📞 0575 – 12 34 56
+              Bel 0575 12 34 56
             </a>
           </div>
-          <div className="flex flex-wrap gap-4 text-sm" style={{ color: C.tekstMid }}>
+          <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm" style={{ color: C.tekstMid }}>
             <span>✓ BIG-geregistreerd</span>
-            <span>✓ Alle verzekeraars</span>
-            <span>✓ Geen verwijzing nodig</span>
+            <span>✓ Wij declareren bij uw verzekeraar</span>
+            <span>✓ Gratis parkeren</span>
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-4">
-          {[
-            { waarde: "9.6", label: "Zorgkaart score", sub: "Op basis van 184 reviews" },
-            { waarde: "4.8★", label: "Google rating", sub: "127 Google reviews" },
-            { waarde: "2 dgn", label: "Wachttijd", sub: "Gemiddeld voor nieuwe patiënten" },
-            { waarde: "12+", label: "Jaar ervaring", sub: "Gespecialiseerde therapeuten" },
-          ].map((s) => (
-            <div key={s.label} className="p-5 rounded-2xl" style={{ background: C.bg, border: `1px solid ${C.border}` }}>
-              <div className="text-2xl font-bold mb-1" style={{ color: C.accent }}>{s.waarde}</div>
-              <div className="text-sm font-semibold mb-0.5" style={{ color: C.tekst }}>{s.label}</div>
-              <div className="text-xs" style={{ color: C.tekstZacht }}>{s.sub}</div>
-            </div>
-          ))}
+        <div className="p-6 rounded-xl" style={{ background: C.bg, border: `1px solid ${C.border}` }}>
+          <h2 className="text-sm font-semibold mb-2" style={{ color: C.tekst }}>De praktijk in het kort</h2>
+          <dl>
+            {kort.map((k, i) => (
+              <div key={k.l} className="flex justify-between gap-4 py-3 text-sm"
+                style={{ borderTop: i === 0 ? "none" : `1px solid ${C.border}` }}>
+                <dt style={{ color: C.tekstMid }}>{k.l}</dt>
+                <dd className="font-medium text-right" style={{ color: C.tekst }}>{k.w}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </div>
     </section>
@@ -117,17 +90,12 @@ function Hero() {
 }
 
 function TrustBalk() {
-  const items = ["BIG-geregistreerd", "KNGF-lid", "AGB-gecertificeerd", "Vergoed door alle zorgverzekeraars", "SKGE klachtenregeling"];
+  const items = ["BIG-geregistreerd", "Lid van KNGF", "AGB-geregistreerd", "Klachtenregeling via SKGE"];
   return (
     <div className="py-4 px-6" style={{ background: C.accent }}>
-      <div className="max-w-6xl mx-auto flex flex-wrap items-center gap-6 justify-center">
+      <div className="max-w-6xl mx-auto flex flex-wrap items-center gap-x-8 gap-y-1 text-sm text-white/90">
         {items.map((item) => (
-          <span key={item} className="flex items-center gap-2 text-sm text-white/90">
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
-              <path d="M2.5 7l3 3L11.5 3.5" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
-            {item}
-          </span>
+          <span key={item}>{item}</span>
         ))}
       </div>
     </div>
@@ -136,39 +104,32 @@ function TrustBalk() {
 
 function Behandelingen() {
   const behandelingen = [
-    { naam: "Rugklachten", pijnpunt: "Last van je rug bij opstaan of lang zitten?", vergoed: true },
-    { naam: "Nekklachten", pijnpunt: "Pijn of stijfheid in je nek na beeldschermwerk?", vergoed: true },
-    { naam: "Sportblessures", pijnpunt: "Geblesseerd geraakt en wil je snel herstellen?", vergoed: true },
-    { naam: "Revalidatie", pijnpunt: "Herstellen na een operatie of ziekenhuisopname?", vergoed: true },
-    { naam: "Bekkenfysiotherapie", pijnpunt: "Bekkenklachten tijdens of na zwangerschap?", vergoed: true },
-    { naam: "Droge naaldtherapie", pijnpunt: "Hardnekkige spierpijn of triggerpoints?", vergoed: false },
+    { naam: "Rugklachten", tekst: "Pijn bij opstaan, bukken of na lang zitten." },
+    { naam: "Nekklachten", tekst: "Stijfheid of pijn in nek en schouders, bijvoorbeeld na beeldschermwerk." },
+    { naam: "Sportblessures", tekst: "Verstuikingen, spierblessures en overbelasting, met advies om herhaling te voorkomen." },
+    { naam: "Revalidatie", tekst: "Oefenen en opbouwen na een operatie of ziekenhuisopname." },
+    { naam: "Bekkenfysiotherapie", tekst: "Bekkenklachten tijdens of na een zwangerschap." },
+    { naam: "Droge naaldtherapie", tekst: "Bij hardnekkige spierpijn of triggerpoints. Vergoeding verschilt per polis." },
   ];
   return (
-    <section id="behandelingen" className="py-20 px-6" style={{ background: C.bgGrijs }}>
+    <section id="behandelingen" className="py-16 sm:py-20 px-6" style={{ background: C.bgGrijs }}>
       <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-12">
-          <p className="text-sm font-semibold mb-2" style={{ color: C.accent }}>BEHANDELINGEN</p>
-          <h2 className="text-3xl font-bold mb-4" style={{ color: C.tekst }}>Waarmee kunnen wij u helpen?</h2>
-          <p className="max-w-xl mx-auto" style={{ color: C.tekstMid }}>De meeste behandelingen worden vergoed vanuit uw basisverzekering of aanvullende verzekering.</p>
+        <div className="mb-10 max-w-2xl">
+          <h2 className="text-3xl font-bold mb-3" style={{ color: C.tekst }}>Waarmee wij u helpen</h2>
+          <p style={{ color: C.tekstMid }}>Of een behandeling vergoed wordt, hangt af van uw verzekering. Lees hieronder hoe dat werkt.</p>
         </div>
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid md:grid-cols-2 gap-x-12">
           {behandelingen.map((b) => (
-            <div key={b.naam} className="p-6 rounded-2xl" style={{ background: C.bg, border: `1px solid ${C.border}` }}>
-              <div className="flex items-start justify-between mb-3">
-                <h3 className="font-semibold" style={{ color: C.tekst }}>{b.naam}</h3>
-                <span className="text-xs px-2 py-1 rounded-full font-medium ml-2 shrink-0"
-                  style={{ background: b.vergoed ? C.groenLicht : "#fef9c3", color: b.vergoed ? C.groen : "#854d0e" }}>
-                  {b.vergoed ? "Vergoed ✓" : "Op indicatie"}
-                </span>
-              </div>
-              <p className="text-sm italic" style={{ color: C.tekstMid }}>{b.pijnpunt}</p>
-              <a href="#afspraak" className="inline-block mt-4 text-sm font-medium"
-                style={{ color: C.accent, touchAction: "manipulation" }}>
-                Afspraak maken →
-              </a>
+            <div key={b.naam} className="py-5" style={{ borderTop: `1px solid ${C.border}` }}>
+              <h3 className="font-semibold mb-1" style={{ color: C.tekst }}>{b.naam}</h3>
+              <p className="text-sm leading-relaxed" style={{ color: C.tekstMid }}>{b.tekst}</p>
             </div>
           ))}
         </div>
+        <a href="#afspraak" className="inline-block mt-6 text-sm font-semibold underline underline-offset-4"
+          style={{ color: C.accent, touchAction: "manipulation" }}>
+          Afspraak maken
+        </a>
       </div>
     </section>
   );
@@ -176,31 +137,28 @@ function Behandelingen() {
 
 function Vergoeding() {
   return (
-    <section id="vergoeding" className="py-20 px-6">
-      <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-12">
-          <p className="text-sm font-semibold mb-2" style={{ color: C.accent }}>VERGOEDING</p>
-          <h2 className="text-3xl font-bold mb-4" style={{ color: C.tekst }}>Wordt mijn behandeling vergoed?</h2>
+    <section id="vergoeding" className="py-16 sm:py-20 px-6">
+      <div className="max-w-6xl mx-auto">
+        <h2 className="text-3xl font-bold mb-10" style={{ color: C.tekst }}>Wordt mijn behandeling vergoed?</h2>
+        <div className="grid md:grid-cols-2 gap-10 md:gap-16">
+          <div>
+            <h3 className="font-bold mb-2" style={{ color: C.tekst }}>Basisverzekering</h3>
+            <p className="leading-relaxed" style={{ color: C.tekstMid }}>
+              Fysiotherapie zit alleen in de basisverzekering bij bepaalde chronische aandoeningen, vanaf de 21e behandeling. Behandelingen daarvoor gaan af van uw eigen risico.
+            </p>
+          </div>
+          <div>
+            <h3 className="font-bold mb-2" style={{ color: C.tekst }}>Aanvullende verzekering</h3>
+            <p className="leading-relaxed" style={{ color: C.tekstMid }}>
+              Veel aanvullende verzekeringen vergoeden 9 tot 18 behandelingen per jaar. Het exacte aantal staat in uw polis. Komt u er niet uit, dan zoeken wij het gratis voor u uit.
+            </p>
+          </div>
         </div>
-        <div className="grid md:grid-cols-2 gap-6 mb-8">
-          {[
-            { titel: "Basisverzekering", tekst: "Fysiotherapie valt onder het eigen risico. Heeft u chronische klachten? Dan vergoedt uw basisverzekering behandelingen na 20 sessies per jaar.", kleur: C.accentLicht, border: `${C.accent}30` },
-            { titel: "Aanvullende verzekering", tekst: "Met een aanvullende verzekering zijn vaak 9–18 behandelingen per jaar gedekt. Check uw polis of bel ons — wij checken het gratis voor u.", kleur: C.groenLicht, border: `${C.groen}30` },
-          ].map((k) => (
-            <div key={k.titel} className="p-6 rounded-2xl" style={{ background: k.kleur, border: `1px solid ${k.border}` }}>
-              <h3 className="font-bold mb-3" style={{ color: C.tekst }}>{k.titel}</h3>
-              <p className="text-sm leading-relaxed" style={{ color: C.tekstMid }}>{k.tekst}</p>
-            </div>
-          ))}
-        </div>
-        <div className="p-6 rounded-2xl text-center" style={{ background: C.bgGrijs, border: `1px solid ${C.border}` }}>
-          <p className="font-semibold mb-2" style={{ color: C.tekst }}>Niet zeker over uw vergoeding?</p>
-          <p className="text-sm mb-4" style={{ color: C.tekstMid }}>Bel ons en wij checken gratis of uw behandeling vergoed wordt.</p>
-          <a href="tel:0575123456" className="inline-block px-6 py-3 rounded-lg text-white font-semibold"
-            style={{ background: C.accent, touchAction: "manipulation" }}>
-            📞 Bel 0575 – 12 34 56
-          </a>
-        </div>
+        <p className="mt-10 pt-6 leading-relaxed" style={{ color: C.tekstMid, borderTop: `1px solid ${C.border}` }}>
+          Twijfelt u? Bel ons op{" "}
+          <a href="tel:0575123456" className="font-semibold underline underline-offset-4" style={{ color: C.accent, touchAction: "manipulation" }}>0575 12 34 56</a>{" "}
+          en geef uw verzekeraar en polis door.
+        </p>
       </div>
     </section>
   );
@@ -208,28 +166,23 @@ function Vergoeding() {
 
 function Team() {
   const team = [
-    { naam: "Lisa van den Berg", titel: "Hoofdtherapeut", spec: "Rugklachten & revalidatie", jaren: "12 jaar", quote: "Ik geloof dat bewegen medicijn is. Mijn doel: patiënten zo snel mogelijk zelfstandig laten functioneren." },
-    { naam: "Mark Jansen", titel: "Sportfysiotherapeut", spec: "Sportblessures & preventie", jaren: "8 jaar", quote: "Sporters wil ik niet alleen behandelen, maar ook leren hoe ze blessures voorkomen." },
-    { naam: "Sarah Kuipers", titel: "Bekkenfysiotherapeut", spec: "Bekken & zwangerschap", jaren: "6 jaar", quote: "Bekkenproblemen zijn vaker dan gedacht goed te behandelen. Schaamte hoeft niet." },
+    { naam: "Lisa van den Berg", titel: "Hoofdtherapeut", spec: "Rugklachten en revalidatie", jaren: "12 jaar", quote: "Ik zoek eerst uit waar de klacht vandaan komt en leg uit wat u zelf kunt doen. Dan heeft u minder behandelingen nodig." },
+    { naam: "Mark Jansen", titel: "Sportfysiotherapeut", spec: "Sportblessures en preventie", jaren: "8 jaar", quote: "Bij sporters kijk ik naar belasting en training, niet alleen naar de blessure zelf." },
+    { naam: "Sarah Kuipers", titel: "Bekkenfysiotherapeut", spec: "Bekken en zwangerschap", jaren: "6 jaar", quote: "Bekkenklachten zijn goed te behandelen. U hoeft zich er niet voor te schamen." },
   ];
   return (
-    <section id="team" className="py-20 px-6" style={{ background: C.bgGrijs }}>
+    <section id="team" className="py-16 sm:py-20 px-6" style={{ background: C.bgGrijs }}>
       <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-12">
-          <p className="text-sm font-semibold mb-2" style={{ color: C.accent }}>ONS TEAM</p>
-          <h2 className="text-3xl font-bold" style={{ color: C.tekst }}>Uw therapeuten</h2>
-        </div>
-        <div className="grid md:grid-cols-3 gap-6">
+        <h2 className="text-3xl font-bold mb-10" style={{ color: C.tekst }}>Uw therapeuten</h2>
+        <div>
           {team.map((t) => (
-            <div key={t.naam} className="p-6 rounded-2xl" style={{ background: C.bg, border: `1px solid ${C.border}` }}>
-              <div className="w-16 h-16 rounded-full flex items-center justify-center text-2xl font-bold mb-4"
-                style={{ background: C.accentLicht, color: C.accent }}>
-                {t.naam.charAt(0)}
+            <div key={t.naam} className="grid md:grid-cols-[1fr_1.6fr] gap-2 md:gap-10 py-6" style={{ borderTop: `1px solid ${C.border}` }}>
+              <div>
+                <h3 className="font-bold" style={{ color: C.tekst }}>{t.naam}</h3>
+                <p className="text-sm font-medium" style={{ color: C.accent }}>{t.titel}</p>
+                <p className="text-sm" style={{ color: C.tekstMid }}>{t.spec}, {t.jaren} ervaring</p>
               </div>
-              <h3 className="font-bold mb-0.5" style={{ color: C.tekst }}>{t.naam}</h3>
-              <p className="text-sm font-medium mb-1" style={{ color: C.accent }}>{t.titel}</p>
-              <p className="text-xs mb-3" style={{ color: C.tekstZacht }}>{t.spec} · {t.jaren} ervaring</p>
-              <p className="text-sm italic leading-relaxed" style={{ color: C.tekstMid }}>&ldquo;{t.quote}&rdquo;</p>
+              <p className="leading-relaxed" style={{ color: C.tekstMid }}>&ldquo;{t.quote}&rdquo;</p>
             </div>
           ))}
         </div>
@@ -240,40 +193,22 @@ function Team() {
 
 function Reviews() {
   const reviews = [
-    { naam: "Anneke de Vries", tekst: "Na weken rugpijn was ik na 5 behandelingen pijnvrij. Lisa heeft precies gevonden wat er mis was. Aanrader!", platform: "Zorgkaart" },
-    { naam: "Johan Bakker", tekst: "Snel geholpen na mijn knieblessure. Mark heeft mij ook geleerd hoe ik het kan voorkomen. Super praktijk!", platform: "Google" },
-    { naam: "Marieke Smit", tekst: "Sarah heeft mij geholpen met bekkenproblemen na mijn bevalling. Eindelijk iemand die dit serieus neemt.", platform: "Zorgkaart" },
+    { naam: "Anneke de V.", tekst: "Ik had weken last van mijn rug. Lisa vond na de eerste afspraak waar het vandaan kwam, en na vijf behandelingen kon ik weer normaal werken.", platform: "Zorgkaart Nederland" },
+    { naam: "Marieke S.", tekst: "Sarah nam mijn bekkenklachten na de bevalling serieus en gaf duidelijke oefeningen mee. Daar had ik eerder naar gezocht.", platform: "Zorgkaart Nederland" },
   ];
   return (
-    <section className="py-20 px-6">
+    <section className="py-16 sm:py-20 px-6">
       <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-8">
-          <h2 className="text-3xl font-bold mb-6" style={{ color: C.tekst }}>Wat patiënten zeggen</h2>
-          <div className="flex items-center justify-center gap-8 flex-wrap">
-            {[{ w: "9.6", l: "Zorgkaart" }, { w: "4.8★", l: "Google" }, { w: "98%", l: "Beveelt aan" }].map((s) => (
-              <div key={s.l} className="text-center">
-                <div className="text-3xl font-bold" style={{ color: C.accent }}>{s.w}</div>
-                <div className="text-sm" style={{ color: C.tekstZacht }}>{s.l}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className="grid md:grid-cols-3 gap-6 mt-10">
+        <h2 className="text-3xl font-bold mb-2" style={{ color: C.tekst }}>Wat patiënten zeggen</h2>
+        <p className="mb-10" style={{ color: C.tekstMid }}>Gemiddeld een 9,1 op Zorgkaart Nederland, op basis van 62 beoordelingen.</p>
+        <div className="grid md:grid-cols-2 gap-10">
           {reviews.map((r) => (
-            <div key={r.naam} className="p-6 rounded-2xl" style={{ background: C.bgGrijs, border: `1px solid ${C.border}` }}>
-              <div className="flex justify-between mb-4">
-                <div className="flex gap-1">
-                  {[1,2,3,4,5].map((i) => (
-                    <svg key={i} width="14" height="14" viewBox="0 0 20 20" fill={C.accent}>
-                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
-                    </svg>
-                  ))}
-                </div>
-                <span className="text-xs px-2 py-1 rounded-full" style={{ background: C.accentLicht, color: C.accent }}>{r.platform}</span>
-              </div>
-              <p className="text-sm leading-relaxed mb-4" style={{ color: C.tekstMid }}>&ldquo;{r.tekst}&rdquo;</p>
-              <p className="text-sm font-semibold" style={{ color: C.tekst }}>{r.naam}</p>
-            </div>
+            <figure key={r.naam} className="pl-5" style={{ borderLeft: `3px solid ${C.accentLicht}` }}>
+              <blockquote className="leading-relaxed mb-3" style={{ color: C.tekst }}>&ldquo;{r.tekst}&rdquo;</blockquote>
+              <figcaption className="text-sm" style={{ color: C.tekstMid }}>
+                <span className="font-semibold" style={{ color: C.tekst }}>{r.naam}</span>, {r.platform}
+              </figcaption>
+            </figure>
           ))}
         </div>
       </div>
@@ -283,87 +218,80 @@ function Reviews() {
 
 function FAQSection() {
   const vragen = [
-    { v: "Heb ik een verwijzing nodig?", a: "Nee. U kunt direct bij ons een afspraak maken zonder verwijzing van een huisarts." },
-    { v: "Hoe snel kan ik terecht?", a: "Nieuwe patiënten kunnen doorgaans binnen 2 werkdagen terecht. Belt u ons, dan plannen we direct." },
-    { v: "Wat kost een behandeling?", a: "De meeste behandelingen worden vergoed. Ons tarief is €47 per sessie. Wij facturen direct aan uw verzekeraar." },
-    { v: "Waar kan ik parkeren?", a: "Er zijn gratis parkeerplaatsen direct naast de praktijk aan de Deventerweg." },
+    { v: "Heb ik een verwijzing nodig?", a: "Nee. U kunt direct bij ons een afspraak maken, zonder verwijzing van de huisarts." },
+    { v: "Hoe snel kan ik terecht?", a: "Nieuwe patiënten kunnen meestal binnen 2 werkdagen terecht. Als u belt, plannen we direct een moment in." },
+    { v: "Wat kost een behandeling?", a: "Ons tarief is €47 per sessie. Of uw verzekeraar dat vergoedt, hangt af van uw polis. Wij declareren rechtstreeks bij uw verzekeraar." },
+    { v: "Waar kan ik parkeren?", a: "Naast de praktijk aan de Deventerweg zijn gratis parkeerplaatsen." },
   ];
   return (
-    <section className="py-20 px-6" style={{ background: C.bgGrijs }}>
+    <section className="py-16 sm:py-20 px-6" style={{ background: C.bgGrijs }}>
       <div className="max-w-3xl mx-auto">
-        <h2 className="text-3xl font-bold text-center mb-12" style={{ color: C.tekst }}>Veelgestelde vragen</h2>
-        <div className="space-y-3">
+        <h2 className="text-3xl font-bold mb-8" style={{ color: C.tekst }}>Veelgestelde vragen</h2>
+        <dl>
           {vragen.map((faq) => (
-            <div key={faq.v} className="p-6 rounded-2xl" style={{ background: C.bg, border: `1px solid ${C.border}` }}>
-              <h3 className="font-semibold mb-2" style={{ color: C.tekst }}>{faq.v}</h3>
-              <p className="text-sm leading-relaxed" style={{ color: C.tekstMid }}>{faq.a}</p>
+            <div key={faq.v} className="py-5" style={{ borderTop: `1px solid ${C.border}` }}>
+              <dt className="font-semibold mb-1.5" style={{ color: C.tekst }}>{faq.v}</dt>
+              <dd className="text-sm leading-relaxed" style={{ color: C.tekstMid }}>{faq.a}</dd>
             </div>
           ))}
-        </div>
+        </dl>
       </div>
     </section>
   );
 }
 
 function Afspraak() {
+  const veld = { background: C.bg, border: `1px solid ${C.border}`, color: C.tekst, touchAction: "manipulation" as const };
   return (
-    <section id="afspraak" className="py-20 px-6">
+    <section id="afspraak" className="py-16 sm:py-20 px-6">
       <div className="max-w-4xl mx-auto">
         <div className="grid md:grid-cols-2 gap-12 items-start">
           <div>
-            <p className="text-sm font-semibold mb-2" style={{ color: C.accent }}>AFSPRAAK MAKEN</p>
-            <h2 className="text-3xl font-bold mb-4" style={{ color: C.tekst }}>Neem contact op</h2>
-            <p className="leading-relaxed mb-8" style={{ color: C.tekstMid }}>Vul het formulier in en wij bellen u dezelfde dag terug om een afspraak in te plannen.</p>
-            <div className="space-y-4">
+            <h2 className="text-3xl font-bold mb-4" style={{ color: C.tekst }}>Afspraak maken</h2>
+            <p className="leading-relaxed mb-8" style={{ color: C.tekstMid }}>Vul het formulier in. Wij bellen u dezelfde werkdag terug om een afspraak in te plannen.</p>
+            <dl className="space-y-4">
               {[
-                { icon: "📍", label: "Adres", waarde: "Deventerweg 12, 7203 AC Zutphen" },
-                { icon: "📞", label: "Telefoon", waarde: "0575 – 12 34 56" },
-                { icon: "⏰", label: "Openingstijden", waarde: "Ma–Vr 08:00–18:00" },
+                { label: "Adres", waarde: "Deventerweg 12, 7203 AC Zutphen" },
+                { label: "Telefoon", waarde: "0575 12 34 56" },
+                { label: "Openingstijden", waarde: "Maandag t/m vrijdag, 08:00 tot 18:00" },
               ].map((i) => (
-                <div key={i.label} className="flex items-start gap-3">
-                  <span className="text-xl">{i.icon}</span>
-                  <div>
-                    <div className="text-xs font-semibold mb-0.5" style={{ color: C.tekstZacht }}>{i.label}</div>
-                    <div className="text-sm" style={{ color: C.tekst }}>{i.waarde}</div>
-                  </div>
+                <div key={i.label}>
+                  <dt className="text-xs font-semibold mb-0.5" style={{ color: C.tekstMid }}>{i.label}</dt>
+                  <dd className="text-sm" style={{ color: C.tekst }}>{i.waarde}</dd>
                 </div>
               ))}
-            </div>
+            </dl>
           </div>
-          <form action="#" className="p-8 rounded-2xl space-y-4" style={{ background: C.bgGrijs, border: `1px solid ${C.border}` }}>
+          <form action="#" className="p-6 sm:p-8 rounded-xl space-y-4" style={{ background: C.bgGrijs, border: `1px solid ${C.border}` }}>
             <div className="grid grid-cols-2 gap-4">
-              {[{ l: "Voornaam *", p: "Jan", t: "text" }, { l: "Achternaam *", p: "de Vries", t: "text" }].map((f) => (
-                <div key={f.l}>
-                  <label className="block text-xs font-semibold mb-1.5" style={{ color: C.tekst }}>{f.l}</label>
-                  <input type={f.t} required placeholder={f.p} className="w-full px-3 py-2.5 rounded-lg text-sm outline-none"
-                    style={{ background: C.bg, border: `1px solid ${C.border}`, color: C.tekst, touchAction: "manipulation" }} />
+              {[{ id: "voornaam", l: "Voornaam *", p: "Jan", t: "text" }, { id: "achternaam", l: "Achternaam *", p: "de Vries", t: "text" }].map((f) => (
+                <div key={f.id}>
+                  <label htmlFor={f.id} className="block text-xs font-semibold mb-1.5" style={{ color: C.tekst }}>{f.l}</label>
+                  <input id={f.id} type={f.t} required placeholder={f.p} className="w-full px-3 py-2.5 rounded-lg text-sm outline-none" style={veld} />
                 </div>
               ))}
             </div>
             <div>
-              <label className="block text-xs font-semibold mb-1.5" style={{ color: C.tekst }}>Telefoonnummer *</label>
-              <input type="tel" required placeholder="06 – 12 34 56 78" className="w-full px-3 py-2.5 rounded-lg text-sm outline-none"
-                style={{ background: C.bg, border: `1px solid ${C.border}`, color: C.tekst, touchAction: "manipulation" }} />
+              <label htmlFor="telefoon" className="block text-xs font-semibold mb-1.5" style={{ color: C.tekst }}>Telefoonnummer *</label>
+              <input id="telefoon" type="tel" required placeholder="06 12 34 56 78" className="w-full px-3 py-2.5 rounded-lg text-sm outline-none" style={veld} />
             </div>
             <div>
-              <label className="block text-xs font-semibold mb-1.5" style={{ color: C.tekst }}>Uw klacht</label>
-              <select className="w-full px-3 py-2.5 rounded-lg text-sm outline-none appearance-none"
-                style={{ background: C.bg, border: `1px solid ${C.border}`, color: C.tekst, touchAction: "manipulation" }}>
-                <option value="">Selecteer uw klacht</option>
+              <label htmlFor="klacht" className="block text-xs font-semibold mb-1.5" style={{ color: C.tekst }}>Uw klacht</label>
+              <select id="klacht" className="w-full px-3 py-2.5 rounded-lg text-sm outline-none" style={veld}>
+                <option value="">Kies uw klacht</option>
                 {["Rugklachten", "Nekklachten", "Sportblessure", "Revalidatie", "Bekkenproblemen", "Anders"].map(o => <option key={o}>{o}</option>)}
               </select>
             </div>
             <div>
-              <label className="block text-xs font-semibold mb-1.5" style={{ color: C.tekst }}>Zorgverzekeraar</label>
-              <input type="text" placeholder="bijv. CZ, Zilveren Kruis, VGZ..." className="w-full px-3 py-2.5 rounded-lg text-sm outline-none"
-                style={{ background: C.bg, border: `1px solid ${C.border}`, color: C.tekst, touchAction: "manipulation" }} />
-              <p className="text-xs mt-1" style={{ color: C.tekstZacht }}>Wij checken gratis of uw behandeling vergoed wordt</p>
+              <label htmlFor="verzekeraar" className="block text-xs font-semibold mb-1.5" style={{ color: C.tekst }}>Zorgverzekeraar</label>
+              <input id="verzekeraar" type="text" placeholder="bijvoorbeeld CZ, Zilveren Kruis of VGZ" className="w-full px-3 py-2.5 rounded-lg text-sm outline-none" style={veld} />
+              <p className="text-xs mt-1" style={{ color: C.tekstMid }}>Wij zoeken gratis voor u uit of de behandeling vergoed wordt.</p>
             </div>
             <button type="submit" className="w-full py-3.5 rounded-lg text-white font-semibold"
               style={{ background: C.accent, touchAction: "manipulation" }}>
               Stuur aanvraag in
             </button>
-            <p className="text-xs text-center" style={{ color: C.tekstZacht }}>🔒 Uw gegevens worden veilig verwerkt. Wij bellen u dezelfde dag terug.</p>
+            <p className="text-xs text-center" style={{ color: C.tekstMid }}>Wij gebruiken uw gegevens alleen om u terug te bellen.</p>
           </form>
         </div>
       </div>

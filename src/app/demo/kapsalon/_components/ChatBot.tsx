@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 type Message = { role: "user" | "assistant"; content: string };
 
-const WELKOM = "Hoi! Waar kan ik je mee helpen? Vraag gerust naar openingstijden, prijzen of een afspraak.";
+const WELKOM = "Hoi, waar kan ik je mee helpen? Vraag gerust naar openingstijden, prijzen of een afspraak.";
 
 export default function ChatBot() {
   const [open, setOpen] = useState(false);
@@ -49,10 +49,10 @@ export default function ChatBot() {
   return (
     <>
       {open && (
-        <div className="fixed bottom-24 right-5 z-50 w-[calc(100vw-40px)] sm:w-[360px] max-h-[70vh] flex flex-col rounded-2xl border border-[#e0a58c]/20 bg-[#150d0f] shadow-2xl shadow-black/50 overflow-hidden">
+        <div className="fixed bottom-36 sm:bottom-24 right-5 z-50 w-[calc(100vw-40px)] sm:w-[360px] max-h-[70vh] flex flex-col rounded-2xl border border-[#e0a58c]/20 bg-[#150d0f] shadow-2xl shadow-black/50 overflow-hidden">
           <div className="px-5 py-3.5 border-b border-[#e0a58c]/15 flex items-center gap-2.5 flex-shrink-0">
             <span className="w-2 h-2 rounded-full bg-[#e0a58c] animate-pulse" />
-            <span className="text-xs tracking-widest uppercase text-[#e0a58c]/80">Kapsalon Davines — assistent</span>
+            <span className="text-xs tracking-widest uppercase text-[#e0a58c]/80">Assistent van Kapsalon Mirte</span>
           </div>
 
           <div ref={messagesRef} className="flex-1 overflow-y-auto p-5 flex flex-col gap-3 min-h-0">
@@ -94,7 +94,7 @@ export default function ChatBot() {
                 ref={inputRef}
                 type="text"
                 onKeyDown={(e) => e.key === "Enter" && send()}
-                placeholder="Stel je vraag..."
+                aria-label="Stel je vraag" placeholder="Stel je vraag"
                 className="flex-1 bg-transparent text-sm text-[#f3e9e4] placeholder-[#f3e9e4]/25 focus:outline-none"
               />
               <button
@@ -109,7 +109,7 @@ export default function ChatBot() {
               </button>
             </div>
             <p className="mt-3 text-[10px] text-[#f3e9e4]/25">
-              Deze assistent kent de openingstijden, prijzen en het afsprakenbeleid van Kapsalon Davines. Voor iets anders verwijst hij je door naar 0575 – 57 07 01.
+              Deze assistent kent de openingstijden, prijzen en het afsprakenbeleid van Kapsalon Mirte. Voor iets anders verwijst hij je door naar 0575 – 12 34 56.
             </p>
           </div>
         </div>

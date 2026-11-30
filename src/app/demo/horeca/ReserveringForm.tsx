@@ -28,9 +28,9 @@ export default function ReserveringForm() {
   if (submitted) {
     return (
       <div className="text-center py-12">
-        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500/30 mb-6">
+        <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#c9a96e]/20 border border-[#c9a96e]/30 mb-6">
           <svg
-            className="w-8 h-8 text-emerald-400"
+            className="w-8 h-8 text-[#c9a96e]"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -44,7 +44,7 @@ export default function ReserveringForm() {
           </svg>
         </div>
         <h3 className="text-2xl font-bold text-white mb-2">
-          Reservering ontvangen!
+          Reservering ontvangen
         </h3>
         <p className="text-white/60 max-w-sm mx-auto">
           Bedankt, {form.naam}. We bevestigen uw reservering voor{" "}
@@ -53,7 +53,7 @@ export default function ReserveringForm() {
         <button
           onClick={() => setSubmitted(false)}
           style={{ touchAction: "manipulation" }}
-          className="mt-8 px-6 py-2.5 rounded-xl border border-white/10 hover:border-emerald-500/40 text-white/60 hover:text-white text-sm font-medium transition-colors"
+          className="mt-8 px-6 py-2.5  border border-white/10 hover:border-[#c9a96e]/40 text-white/60 hover:text-white text-sm font-medium transition-colors"
         >
           Nieuwe reservering
         </button>
@@ -75,7 +75,7 @@ export default function ReserveringForm() {
             value={form.naam}
             onChange={handleChange}
             placeholder="Uw volledige naam"
-            className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-emerald-500/50 focus:bg-white/8 transition-colors text-sm"
+            className="w-full px-4 py-3  bg-white/5 border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-[#c9a96e]/50 focus:bg-white/8 transition-colors text-sm"
           />
         </div>
         <div>
@@ -87,14 +87,14 @@ export default function ReserveringForm() {
             required
             value={form.personen}
             onChange={handleChange}
-            className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-emerald-500/50 transition-colors text-sm appearance-none"
+            className="w-full px-4 py-3  bg-white/5 border border-white/10 text-white focus:outline-none focus:border-[#c9a96e]/50 transition-colors text-sm appearance-none"
           >
             {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => (
-              <option key={n} value={String(n)} className="bg-[#0d1f17] text-white">
+              <option key={n} value={String(n)} className="bg-[#0f0a06] text-white">
                 {n} {n === 1 ? "persoon" : "personen"}
               </option>
             ))}
-            <option value="9+" className="bg-[#0d1f17] text-white">
+            <option value="9+" className="bg-[#0f0a06] text-white">
               9+ personen (bel ons)
             </option>
           </select>
@@ -112,7 +112,7 @@ export default function ReserveringForm() {
             required
             value={form.datum}
             onChange={handleChange}
-            className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-emerald-500/50 transition-colors text-sm [color-scheme:dark]"
+            className="w-full px-4 py-3  bg-white/5 border border-white/10 text-white focus:outline-none focus:border-[#c9a96e]/50 transition-colors text-sm [color-scheme:dark]"
           />
         </div>
         <div>
@@ -124,9 +124,9 @@ export default function ReserveringForm() {
             required
             value={form.tijd}
             onChange={handleChange}
-            className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white focus:outline-none focus:border-emerald-500/50 transition-colors text-sm appearance-none"
+            className="w-full px-4 py-3  bg-white/5 border border-white/10 text-white focus:outline-none focus:border-[#c9a96e]/50 transition-colors text-sm appearance-none"
           >
-            <option value="" className="bg-[#0d1f17] text-white">
+            <option value="" className="bg-[#0f0a06] text-white">
               Kies een tijd
             </option>
             {[
@@ -143,7 +143,7 @@ export default function ReserveringForm() {
               "20:30",
               "21:00",
             ].map((t) => (
-              <option key={t} value={t} className="bg-[#0d1f17] text-white">
+              <option key={t} value={t} className="bg-[#0f0a06] text-white">
                 {t}
               </option>
             ))}
@@ -160,27 +160,27 @@ export default function ReserveringForm() {
           value={form.opmerkingen}
           onChange={handleChange}
           rows={4}
-          placeholder="Dieetwensen, allergieën, speciale gelegenheden..."
-          className="w-full px-4 py-3 rounded-xl bg-white/5 border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-emerald-500/50 transition-colors text-sm resize-none"
+          placeholder="Dieetwensen, allergieën, een verjaardag"
+          className="w-full px-4 py-3  bg-white/5 border border-white/10 text-white placeholder-white/30 focus:outline-none focus:border-[#c9a96e]/50 transition-colors text-sm resize-none"
         />
       </div>
 
       <button
         type="submit"
         style={{ touchAction: "manipulation" }}
-        className="w-full py-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm transition-colors"
+        className="w-full py-4  bg-[#c9a96e] hover:bg-[#d8ba82] text-[#0f0a06] font-semibold text-sm transition-colors"
       >
-        Reserveer mijn tafel →
+        Reserveer een tafel
       </button>
 
       <p className="text-center text-xs text-white/30">
         Of bel ons direct op{" "}
         <a
           href="tel:+31575123456"
-          className="text-emerald-400/70 hover:text-emerald-400 transition-colors"
+          className="text-[#c9a96e]/80 hover:text-[#c9a96e] transition-colors"
           style={{ touchAction: "manipulation" }}
         >
-          0575 – 12 34 56
+          0575 12 34 56
         </a>
       </p>
     </form>
