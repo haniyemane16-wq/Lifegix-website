@@ -88,6 +88,19 @@ function Hero() {
           <span>Geen verborgen kosten</span>
         </div>
       </div>
+
+      <div className="animate-fade-in-up animation-delay-600 relative mt-14 w-full max-w-4xl">
+        <div className="absolute -inset-6 rounded-[2rem] bg-violet-600/20 blur-3xl" aria-hidden="true" />
+        <Image
+          src="/home/hero-bureau.webp"
+          alt="Werkplek met een computer waarop een website wordt bekeken"
+          width={1600}
+          height={1067}
+          priority
+          sizes="(min-width: 896px) 896px, 100vw"
+          className="relative w-full h-auto rounded-2xl border border-white/10 shadow-2xl"
+        />
+      </div>
     </section>
   );
 }
