@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import createMollieClient from "@mollie/api-client";
 import { WEBSITE_PAKKETTEN, AI_PAKKETTEN, bundelPrijs, isWebsitePakket, isAIPakket } from "@/lib/prijzen";
 import { isValidAdminKey } from "@/lib/adminAuth";
+import { BASIS_URL } from "@/lib/basisUrl";
 
 export const dynamic = "force-dynamic";
 
@@ -63,7 +64,7 @@ export async function POST(req: NextRequest) {
   const gekozenPakket = bundel ?? p;
   const beschrijving = gekozenPakket.label;
   const heeftAbonnement = gekozenPakket.maandelijks > 0;
-  const origin = req.headers.get("origin") ?? process.env.NEXT_PUBLIC_BASE_URL ?? "https://lifegix.nl";
+  const origin = req.headers.get("origin") ?? BASIS_URL;
 
   // Testmodus: met een geldige admin-sleutel wordt het te betalen bedrag vervangen door
   // een paar cent, ongeacht welk (evt. gebundeld) pakket is gekozen. Zo kan het complete

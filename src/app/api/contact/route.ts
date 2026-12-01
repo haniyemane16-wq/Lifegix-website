@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 import { createLeadToken } from "@/lib/token";
+import { BASIS_URL } from "@/lib/basisUrl";
 
 export const dynamic = "force-dynamic";
 
@@ -37,8 +38,7 @@ export async function POST(req: NextRequest) {
 
   const origin =
     req.headers.get("origin") ??
-    process.env.NEXT_PUBLIC_BASE_URL ??
-    "https://lifegix.nl";
+    BASIS_URL;
 
   // Maak intake token (7 dagen geldig)
   const intakeToken = createLeadToken({ name, email, phone, service });

@@ -2,11 +2,12 @@ import { NextRequest, NextResponse } from "next/server";
 import createMollieClient from "@mollie/api-client";
 import { Resend } from "resend";
 import { bevestigingKlant, meldingNieuweBetaling } from "@/lib/bestelMails";
+import { BASIS_URL } from "@/lib/basisUrl";
 
 export const dynamic = "force-dynamic";
 
 const TO_EMAIL = "lifegix.contact@gmail.com";
-const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL ?? "https://lifegix.nl";
+const BASE_URL = BASIS_URL;
 
 const PAKKET_LABEL: Record<string, string> = {
   visitekaartje: "Website Visitekaartje",
