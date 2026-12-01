@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 import { verifyLeadToken } from "@/lib/token";
 import { WEBSITE_PAKKETTEN, AI_PAKKETTEN, bundelPrijs, euro } from "@/lib/prijzen";
+import { BASIS_URL } from "@/lib/basisUrl";
 
 export const dynamic = "force-dynamic";
 
@@ -163,8 +164,7 @@ export async function POST(req: NextRequest) {
 
   const origin =
     req.headers.get("origin") ??
-    process.env.NEXT_PUBLIC_BASE_URL ??
-    "https://lifegix.nl";
+    BASIS_URL;
 
   const functiesLijst = Array.isArray(functies) ? functies.join(", ") : "";
   const samenvatting = `${beschrijving}${doelgroep ? ` · Doelgroep: ${doelgroep}` : ""}`;
