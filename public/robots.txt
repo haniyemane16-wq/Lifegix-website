@@ -8,5 +8,6 @@ Disallow: /marketing
 Disallow: /bedankt
 Disallow: /inloggen
 Disallow: /mijn-lifegix
+Disallow: /tweede-helft
 
 Sitemap: https://lifegix.nl/sitemap.xml
