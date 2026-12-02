@@ -11,6 +11,18 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
+  // De Tweede Helft: tijdelijke pagina, schone URL naar het statische bestand.
+  async rewrites() {
+    return [{ source: "/tweede-helft", destination: "/tweede-helft.html" }];
+  },
+  async headers() {
+    return [
+      {
+        source: "/tweede-helft.html",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+    ];
+  },
   experimental: {
     staleTimes: {
       dynamic: 60,
