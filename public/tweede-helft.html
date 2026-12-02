@@ -66,6 +66,8 @@ input[type=text],input[type=email],textarea{width:100%;font:inherit;padding:13px
 .keuze{display:flex;align-items:center;gap:10px;font-weight:400;color:var(--tekst);margin-bottom:8px;font-size:17px}
 .keuze input{width:22px;height:22px;accent-color:var(--navy);margin:0}
 .hint{font-size:14px;color:#566179;margin:-10px 0 18px}
+.gelukt{background:#e8f6ee;border:2px solid var(--groen);border-radius:18px;padding:24px 28px;max-width:640px}
+.gelukt h3{color:var(--groen);margin-bottom:8px}
 .fout{color:#b00020;font-weight:700;margin:0 0 14px;min-height:1.2em}
 .melding{background:#fff6d6;border:1px solid #e3c34d;padding:12px 14px;border-radius:10px;font-size:14px;margin-bottom:16px;color:#5b4a00}
 /* wij */
@@ -152,9 +154,13 @@ footer a{color:#fff}
  <div class="wrap">
   <p class="kicker">Doe mee</p>
   <h2>Meld je spullen aan</h2>
-  <p>Het kost een minuut. Na het versturen openen we je mailprogramma met je bericht al ingevuld. Jij drukt daar zelf op verzenden.</p>
+  <p>Het kost een minuut. Wij ontvangen je aanmelding meteen en nemen daarna per e-mail contact met je op om het inleveren af te spreken.</p>
+  <div class="gelukt" id="gelukt" role="status" hidden>
+   <h3>Bedankt, je aanmelding is binnen!</h3>
+   <p>We nemen binnenkort per e-mail contact met je op om het inleveren af te spreken. Wil je nog iets aanvullen? Mail dan naar <a id="mailgelukt" href="#">het e-mailadres van de actie</a>.</p>
+  </div>
   <form id="formulier" novalidate>
-   <div class="melding" id="devmelding" hidden>Voorbeeldweergave: het e-mailadres van de actie is nog niet ingesteld.</div>
+   <div style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden" aria-hidden="true"><label>Laat dit veld leeg <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
    <label for="naam">Je naam</label>
    <input type="text" id="naam" name="naam" autocomplete="name" required>
    <label for="mail">Je e-mailadres</label>
@@ -198,7 +204,7 @@ footer a{color:#fff}
   <details><summary>Waar lever ik de spullen in?</summary><p>Wij hebben zelf geen vaste locatie. Je kunt de spullen naar de club brengen, en wij halen ze daar op. Of wij komen ze bij jou thuis ophalen. Jij bepaalt wat je het fijnst vindt.</p></details>
   <details><summary>Welke spullen nemen jullie aan?</summary><p>Gebruikte voetbalschoenen en trainingskleding die nog in goede staat zijn.</p></details>
   <details><summary>Hoe kan ik jullie bereiken?</summary><p>Alleen per e-mail, via <a id="mailvraag" href="#">het e-mailadres van de actie</a>.</p></details>
-  <details><summary>Wat gebeurt er met mijn gegevens?</summary><p>We gebruiken je naam en e-mailadres alleen om de inlevering met je af te spreken. Daarna worden ze niet meer gebruikt. We delen ze niet met anderen.</p></details>
+  <details><summary>Wat gebeurt er met mijn gegevens?</summary><p>Je aanmelding komt per e-mail bij ons binnen, via een mailservice die de mail namens ons verstuurt. We slaan niets op een website of in een database op. We gebruiken je naam en e-mailadres alleen om de inlevering met je af te spreken en delen ze niet met anderen.</p></details>
  </div>
 </section>
 </main>
@@ -213,8 +219,9 @@ footer a{color:#fff}
 <script>
 /* Instellingen: hier aanpassen. */
 var CONFIG = {
-  email: "h.yemane@student.han.nl",   // tijdelijk; later vervangen door het e-mailadres van de actie
-  einddatum: "",      // bijvoorbeeld "12 januari 2027"; leeg laten tot de datum bekend is
+  email: "h.yemane@student.han.nl",   // alleen voor de zichtbare contactlinks; de aanmeldingen gaan via de server (zie ONTVANGER in src/lib/tweedeHelft.ts)
+  api: "/api/tweede-helft",           // bij een eigen domein: volledig adres, bijvoorbeeld "https://lifegix.nl/api/tweede-helft"
+  einddatum: "3 januari 2027",      // laatste dag: 3 januari 2027 om 23:59; leeg laten als de datum niet bekend is
   ingeleverd: 0,      // aantal ingeleverde items, zelf bijwerken
   doel: 25
 };
@@ -234,19 +241,18 @@ var CONFIG = {
     : "Nog " + (d - n) + " items te gaan.";
 
   // einddatum
-  if (CONFIG.einddatum) $("duur").textContent = "De actie duurt 4 weken, tot " + CONFIG.einddatum + ".";
+  if (CONFIG.einddatum) $("duur").textContent = "De actie duurt 4 weken, tot en met " + CONFIG.einddatum + ".";
 
   // e-mailadres
-  ["mailvraag","mailvoet"].forEach(function(id){
+  ["mailvraag","mailvoet","mailgelukt"].forEach(function(id){
     var a = $(id);
     if (geldig){ a.href = "mailto:" + CONFIG.email; a.textContent = CONFIG.email; }
   });
-  if (!geldig) $("devmelding").hidden = false;
 
-  // formulier: opent het mailprogramma, er wordt niets op een server opgeslagen
+  // formulier: stuurt de aanmelding naar de server, die de mail naar de organisatoren verzendt
   $("formulier").addEventListener("submit", function(e){
     e.preventDefault();
-    var f = e.target, fout = $("fout");
+    var f = e.target, fout = $("fout"), knop = f.querySelector("button[type=submit]");
     var naam = f.naam.value.trim(), mail = f.mail.value.trim(), maat = f.maat.value.trim();
     var wat = Array.prototype.map.call(f.querySelectorAll("input[name=wat]:checked"), function(x){return x.value});
     var hoe = f.querySelector("input[name=hoe]:checked");
@@ -255,11 +261,26 @@ var CONFIG = {
     if (!wat.length) return fout.textContent = "Kies wat je hebt: schoenen, kleding of allebei.";
     if (!hoe) return fout.textContent = "Kies of je het brengt of laat ophalen.";
     if (!$("privacy").checked) return fout.textContent = "Ga akkoord met het gebruik van je gegevens om door te gaan.";
-    if (!geldig) return fout.textContent = "Het e-mailadres van de actie is nog niet ingesteld.";
     fout.textContent = "";
-    var tekst = "Hallo,\n\nIk wil meedoen met De Tweede Helft.\n\nNaam: " + naam + "\nE-mail: " + mail +
-      "\nIk heb: " + wat.join(" en ") + "\nMaat: " + (maat || "niet ingevuld") + "\nAanleveren: " + hoe.value + "\n\nGroet,\n" + naam;
-    location.href = "mailto:" + CONFIG.email + "?subject=" + encodeURIComponent("Aanmelding De Tweede Helft") + "&body=" + encodeURIComponent(tekst);
+    knop.disabled = true; knop.textContent = "Even geduld...";
+    fetch(CONFIG.api, {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({naam: naam, mail: mail, wat: wat, maat: maat, hoe: hoe.value, website: f.website.value})
+    }).then(function(r){
+      return r.json().catch(function(){return {}}).then(function(d){ return {ok: r.ok, d: d}; });
+    }).then(function(x){
+      if (x.ok) {
+        f.hidden = true; $("gelukt").hidden = false;
+        $("gelukt").scrollIntoView({behavior: "smooth", block: "center"});
+      } else {
+        fout.textContent = (x.d && x.d.error) || "Versturen is niet gelukt. Probeer het later opnieuw.";
+        knop.disabled = false; knop.textContent = "Verstuur mijn aanmelding";
+      }
+    }).catch(function(){
+      fout.textContent = "Versturen is niet gelukt. Controleer je verbinding en probeer het opnieuw.";
+      knop.disabled = false; knop.textContent = "Verstuur mijn aanmelding";
+    });
   });
 })();
 </script>
