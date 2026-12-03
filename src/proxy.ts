@@ -4,6 +4,8 @@ import { NextRequest, NextResponse } from "next/server";
 // onder /demo/kapsalon, zonder dat de bezoeker dat pad in de URL ziet.
 const SUBDOMAIN_ROUTES: Record<string, string> = {
   "kapsalondavines.lifegix.nl": "/demo/kapsalon",
+  // De Tweede Helft (inzamelactie): statische pagina in public/tweede-helft.html.
+  "tweedehelft.lifegix.nl": "/tweede-helft",
 };
 
 export function proxy(req: NextRequest) {
