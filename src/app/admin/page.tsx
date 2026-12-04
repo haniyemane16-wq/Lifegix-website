@@ -5,6 +5,7 @@ import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 
 const LINKS = [
+  { label: "Overzichtskaart", url: "https://claude.ai/artifact/1uaKrSpbSnkGqHKVQTcbNG", icon: "🗺️", desc: "Kaart van alles wat we gebruiken" },
   { label: "n8n Dashboard", url: "https://hanibal-agent.app.n8n.cloud", icon: "⚡", desc: "Workflows & automatisering" },
   { label: "Resend", url: "https://resend.com/emails", icon: "✉️", desc: "Verstuurde e-mails" },
   { label: "Mollie", url: "https://my.mollie.com/dashboard", icon: "💳", desc: "Betalingen & orders" },
