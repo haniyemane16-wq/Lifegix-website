@@ -6,6 +6,9 @@ const SUBDOMAIN_ROUTES: Record<string, string> = {
   "kapsalondavines.lifegix.nl": "/demo/kapsalon",
   // De Tweede Helft (inzamelactie): statische pagina in public/tweede-helft.html.
   "tweedehelft.lifegix.nl": "/tweede-helft",
+  // Eigen domein van de actie (gekocht bij mijn.host, gekoppeld in Vercel).
+  "detweedehelft-actie.nl": "/tweede-helft",
+  "www.detweedehelft-actie.nl": "/tweede-helft",
 };
 
 export function proxy(req: NextRequest) {
