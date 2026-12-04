@@ -16,7 +16,6 @@ export type Aanmelding = {
   naam: string;
   mail: string;
   wat: string[];
-  maat: string;
   hoe: string;
 };
 
@@ -41,7 +40,6 @@ export function controleerAanmelding(invoer: unknown): Controle {
 
   const naam = tekst(i.naam, 100);
   const mail = tekst(i.mail, 150);
-  const maat = tekst(i.maat, 100);
   const hoe = tekst(i.hoe, 100);
   const wat = Array.isArray(i.wat)
     ? i.wat.map((x) => tekst(x, 50)).filter((x) => (WAT_OPTIES as readonly string[]).includes(x))
@@ -53,7 +51,7 @@ export function controleerAanmelding(invoer: unknown): Controle {
   if (!(HOE_OPTIES as readonly string[]).includes(hoe)) {
     return { ok: false, fout: "Kies of je het brengt of laat ophalen." };
   }
-  return { ok: true, aanmelding: { naam, mail, wat: [...new Set(wat)], maat, hoe } };
+  return { ok: true, aanmelding: { naam, mail, wat: [...new Set(wat)], hoe } };
 }
 
 export function onderwerp(a: Aanmelding): string {
@@ -71,7 +69,6 @@ export function meldingHtml(a: Aanmelding): string {
     ${rij("Naam", escapeHtml(a.naam))}
     ${rij("E-mail", `<a href="mailto:${escapeHtml(a.mail)}" style="color:#0077B6;">${escapeHtml(a.mail)}</a>`)}
     ${rij("Heeft", escapeHtml(a.wat.join(" en ")))}
-    ${rij("Maat", escapeHtml(a.maat || "niet ingevuld"))}
     ${rij("Aanleveren", escapeHtml(a.hoe))}
   </table>
   <p style="margin:20px 0 0 0;font-size:14px;color:#566179;">Antwoord op deze mail om met deze persoon af te spreken hoe en wanneer het wordt ingeleverd. Het antwoord gaat rechtstreeks naar ${escapeHtml(a.mail)}.</p>
