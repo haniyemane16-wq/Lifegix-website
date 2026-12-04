@@ -5,7 +5,6 @@ const goed = {
   naam: "Sanne de Vries",
   mail: "sanne@example.org",
   wat: ["Voetbalschoenen"],
-  maat: "36",
   hoe: "Ik breng het zelf naar de club",
 };
 
@@ -37,7 +36,7 @@ describe("controleerAanmelding", () => {
 
 describe("meldingHtml", () => {
   it("escapet wat de bezoeker invult", () => {
-    const r = controleerAanmelding({ ...goed, naam: "<script>alert(1)</script>", maat: '"><img src=x>' });
+    const r = controleerAanmelding({ ...goed, naam: "<script>alert(1)</script>" });
     expect(r.ok).toBe(true);
     if (r.ok) {
       const html = meldingHtml(r.aanmelding);
