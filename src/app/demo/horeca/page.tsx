@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import RestaurantNavbarClient from "./RestaurantNavbar";
 import ReserveringAanvraag from "./ReserveringAanvraag";
@@ -78,6 +79,15 @@ function Sterren({ size = 13 }: { size?: number }) {
 function Hero() {
   return (
     <section className="relative flex flex-col items-center justify-center min-h-screen px-6 pt-24 pb-20 text-center overflow-hidden">
+      <Image
+        src="/demo/waag/hero.jpg"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover"
+      />
+      <div className="absolute inset-0" style={{ background: "rgba(14,10,8,0.82)" }} />
       {/* Warm kaarslicht, subtiel */}
       <div
         className="absolute inset-0 pointer-events-none"
@@ -351,6 +361,23 @@ function MenuHighlights() {
           </p>
         </div>
 
+        <div className="mb-10 grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {[
+            { src: "/demo/waag/vlees.jpg", alt: "Gesneden entrecôte met asperges en wortel", label: "Vlees" },
+            { src: "/demo/waag/vis.jpg", alt: "Gegrilde vis met prei en lichte saus", label: "Vis van de dag" },
+            { src: "/demo/waag/dessert.jpg", alt: "Dessertbord met taartje en truffels", label: "Dessert" },
+          ].map((f) => (
+            <figure key={f.src}>
+              <div className="relative aspect-[4/3] overflow-hidden" style={{ border: `1px solid ${LINE}` }}>
+                <Image src={f.src} alt={f.alt} fill sizes="(min-width: 1152px) 370px, (min-width: 640px) 33vw, 100vw" className="object-cover" />
+              </div>
+              <figcaption className="mt-2" style={{ fontSize: "0.72rem", letterSpacing: "0.18em", textTransform: "uppercase", color: FAINT }}>
+                {f.label}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+
         <div
           className="grid grid-cols-1 md:grid-cols-3"
           style={{ border: `1px solid ${LINE}` }}
@@ -468,19 +495,19 @@ function ChefVerhaal() {
     >
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-16 items-center">
-          {/* Foto ontbreekt: neutraal vlak met bijschrift */}
           <figure className="order-2 lg:order-1">
-            <div
-              className="aspect-[4/3] flex items-end p-5"
-              style={{
-                background: "rgba(232,221,208,0.05)",
-                border: "1px solid rgba(232,221,208,0.1)",
-              }}
-            >
-              <figcaption style={{ fontSize: "0.8rem", color: FAINT }}>
-                Foto volgt: Pieter Verhagen in de keuken
-              </figcaption>
+            <div className="relative aspect-[4/3] overflow-hidden" style={{ border: "1px solid rgba(232,221,208,0.1)" }}>
+              <Image
+                src="/demo/waag/eetzaal.jpg"
+                alt="De eetzaal van Restaurant De Waag met gedekte tafels"
+                fill
+                sizes="(min-width: 1024px) 560px, 100vw"
+                className="object-cover"
+              />
             </div>
+            <figcaption className="mt-3" style={{ fontSize: "0.8rem", color: FAINT }}>
+              De eetzaal, gedekt voor het diner
+            </figcaption>
           </figure>
 
           <div className="order-1 lg:order-2">

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 
 export const metadata = {
@@ -181,8 +182,17 @@ function Navbar() {
 ───────────────────────────────────────────────────────────── */
 function Hero() {
   return (
-    <section className="px-6 pt-44 pb-24 sm:pt-52 sm:pb-32">
-      <div className="max-w-5xl mx-auto">
+    <section className="relative overflow-hidden px-6 pt-44 pb-24 sm:pt-52 sm:pb-32">
+      <Image
+        src="/demo/yazan/zaak.jpg"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover"
+      />
+      <div className="absolute inset-0" style={{ background: "linear-gradient(90deg, rgba(14,11,7,0.94) 0%, rgba(14,11,7,0.84) 55%, rgba(14,11,7,0.6) 100%)" }} />
+      <div className="relative max-w-5xl mx-auto">
         <p
           className="text-xs font-bold tracking-widest mb-8"
           style={{ color: "#c9a84c", letterSpacing: "0.2em" }}
@@ -320,6 +330,30 @@ function Diensten() {
 /* ─────────────────────────────────────────────────────────────
    REVIEWS (voorbeeldteksten)
 ───────────────────────────────────────────────────────────── */
+function FotoStrook() {
+  const fotos = [
+    { src: "/demo/yazan/stoel.jpg", alt: "Barberstoel in een lichte zaak", label: "De zaak" },
+    { src: "/demo/yazan/gereedschap.jpg", alt: "Scharen en kammen op een houten plank", label: "Vakwerk" },
+    { src: "/demo/yazan/verzorging.jpg", alt: "Flesje met baardolie, kam en handdoek", label: "Baardverzorging" },
+  ];
+  return (
+    <section className="px-6 pb-24" style={{ borderTop: `1px solid ${LINE}`, paddingTop: "6rem" }}>
+      <div className="max-w-5xl mx-auto grid grid-cols-1 sm:grid-cols-3 gap-3">
+        {fotos.map((f) => (
+          <figure key={f.src}>
+            <div className="relative aspect-[4/3] overflow-hidden" style={{ borderRadius: "2px" }}>
+              <Image src={f.src} alt={f.alt} fill sizes="(min-width: 1024px) 330px, (min-width: 640px) 33vw, 100vw" className="object-cover" />
+            </div>
+            <figcaption className="mt-2 text-xs tracking-widest" style={{ color: MUTED, letterSpacing: "0.14em" }}>
+              {f.label.toUpperCase()}
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 function Reviews() {
   return (
     <section id="reviews" className="py-24 px-6" style={{ borderTop: `1px solid ${LINE}` }}>
@@ -716,6 +750,7 @@ export default function BarbershopYazanDemo() {
       <Navbar />
       <Hero />
       <Diensten />
+      <FotoStrook />
       <Reviews />
       <Werkwijze />
       <Contact />
