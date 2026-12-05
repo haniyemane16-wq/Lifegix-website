@@ -54,7 +54,7 @@ export default function DpaAcceptance({ naam, email, bedrijf, pakket, onAccepted
       <div className="max-w-2xl mx-auto px-6 pt-20 pb-24 relative">
         <div className="text-center mb-10">
           <p className="text-violet-400 text-sm font-medium tracking-widest uppercase mb-3">Voordat we beginnen</p>
-          <h1 className="text-3xl sm:text-4xl font-bold text-white">Verwerkersovereenkomst</h1>
+          <h1 className="text-2xl sm:text-4xl font-bold text-white break-words">Verwerkersovereenkomst</h1>
           <p className="mt-4 text-white/50">
             Omdat LifeGix persoonsgegevens verwerkt namens {klantnaam} (bijv. contactformulieren en
             chatbotvragen van je bezoekers), vragen we je eenmalig akkoord te gaan met de verwerkersovereenkomst
@@ -70,7 +70,7 @@ export default function DpaAcceptance({ naam, email, bedrijf, pakket, onAccepted
               Deze verwerkersovereenkomst (&quot;Overeenkomst&quot;) is onderdeel van de overeenkomst tussen:
               <br />
               Verwerkingsverantwoordelijke: <strong className="text-white">{klantnaam}</strong>, gevestigd te{" "}
-              {plaats} (&quot;Klant&quot;)
+              {plaats}{" "}(&quot;Klant&quot;)
               <br />
               en
               <br />
