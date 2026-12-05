@@ -23,3 +23,14 @@ Alle foto's komen van Unsplash (Unsplash License) of Pexels (Pexels License). Be
 - veld-terrein.jpg: Mario Amé (Pexels), https://www.pexels.com/photo/cars-parked-in-row-17357811/
 - veld-sleutels.jpg: Brett Jordan (Pexels), https://www.pexels.com/photo/car-keys-on-white-surface-842528/
 - veld-motor.jpg: Fatih Erden (Pexels), https://www.pexels.com/photo/a-mechanic-opening-the-oil-filler-cap-of-a-car-engine-10490621/
+
+## AutoFixPro (losse repo auttofix-pro, map images/)
+- motor.jpg: Christian Buehner (Unsplash), https://unsplash.com/photos/hands-working-on-car-engine-Fd6osyVbtG4
+- diagnose.jpg: Jose Ricardo Barraza Morachis (Pexels), https://www.pexels.com/photo/black-and-orange-power-tool-4116172/
+- banden.jpg: Andrea Piacquadio (Pexels), https://www.pexels.com/photo/stack-of-rubber-tires-3806252/
+- werkplaats.jpg: Artem Podrez (Pexels), https://www.pexels.com/photo/white-car-in-a-garage-for-check-up-8986138/
+
+## Kapsalon Mirte (public/demo/kapsalon, naast de bestaande hero, over-ons en producten)
+- salon.jpg: Max Vakhtbovych (Pexels), https://www.pexels.com/photo/photo-of-the-interior-of-a-salon-7750109/
+- gereedschap.jpg: Nataliya Vaitkevich (Pexels), https://www.pexels.com/photo/black-handled-scissors-beside-stainless-steel-scissors-8468129/
+- verzorging.jpg: Alesia Kozik (Pexels), https://www.pexels.com/photo/brown-pump-bottle-on-brown-wooden-plate-7795792/
