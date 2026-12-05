@@ -106,7 +106,9 @@ function ActivateSubscriptionForm({ adminKey }: { adminKey: string }) {
       const data = await res.json();
       if (res.ok) {
         setStatus("sent");
-        setResult(`Abonnement ${data.subscriptionId} start op ${data.startDate}`);
+        const mailTekst = data.mailVerstuurd ? `Bevestigingsmail verstuurd naar ${data.klantEmail}.` : "Let op: bevestigingsmail NIET verstuurd.";
+        const notionTekst = data.notionBijgewerkt ? "Notion staat op Live." : "Let op: Notion niet bijgewerkt.";
+        setResult(`Abonnement ${data.subscriptionId} start op ${data.startDate}. ${mailTekst} ${notionTekst}`);
         setCustomerId(""); setBedrag(""); setBeschrijving("");
       } else {
         setStatus("error");
