@@ -474,6 +474,18 @@ function AdminInner() {
                 <p className="text-xs text-white/40">{l.desc}</p>
               </a>
             ))}
+            {/* De sleutel komt uit de URL van deze pagina en staat dus nooit in de code. */}
+            <a href={`/bestellen?testkey=${encodeURIComponent(key ?? "")}`} target="_blank" rel="noopener noreferrer"
+              className="group p-5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-violet-500/40 hover:-translate-y-0.5 transition-all">
+              <div className="flex items-center gap-3 mb-2">
+                <span className="text-xl">🧪</span>
+                <span className="font-semibold text-white group-hover:text-violet-300 transition-colors">Testbestelling</span>
+                <svg className="w-3 h-3 text-white/20 group-hover:text-violet-400 ml-auto transition-colors" fill="none" viewBox="0 0 14 14">
+                  <path d="M2 12L12 2M12 2H6M12 2v6" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                </svg>
+              </div>
+              <p className="text-xs text-white/40">Bestelflow doorlopen zonder echte betaling</p>
+            </a>
             <a href="/admin/n8n-workflow.json" download="lifegix-n8n-workflow.json"
               className="group p-5 rounded-2xl bg-violet-950/30 border border-violet-500/20 hover:border-violet-500/50 hover:-translate-y-0.5 transition-all">
               <div className="flex items-center gap-3 mb-2">
