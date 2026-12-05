@@ -4,7 +4,7 @@ import { formatBedrag, formatDatum, type LopendAbonnement } from "./opzeggen";
 // De mails worden alleen verstuurd door /api/opzeggen, nadat een klant zelf
 // op de bevestigingsknop heeft gedrukt.
 
-function esc(s: string): string {
+export function esc(s: string): string {
   return s
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
@@ -24,7 +24,7 @@ export function klantBevestiging(naam: string, abonnementen: LopendAbonnement[])
         <p style="color: #9ca3af;">Ik heb je opzegging ontvangen. Er worden geen maandbedragen meer afgeschreven na <strong style="color: #ededed;">${esc(eind)}</strong>.</p>
         <p style="color: #9ca3af;">Tot die datum blijft je website online en kun je nog gewoon aanpassingen aan me vragen. Daarna stopt de hosting, tenzij je de website elders onderbrengt. Wil je de bronbestanden van je website? Stuur me dan een mail, dan krijg je die.</p>
         <p style="color: #9ca3af;">Heb je per ongeluk opgezegd, of bedenk je je? Reageer dan op deze mail, dan regelen we het.</p>
-        <p style="color: #9ca3af;">Bedankt voor je vertrouwen. Het ga je goed.</p>
+        <p style="color: #9ca3af;">Bedankt voor je vertrouwen.</p>
         <p style="margin-top: 24px; font-size: 12px; color: #4b5563;">Lifegix · Warnsveld · KvK 98120336 · Vrijgesteld van BTW (KOR)</p>
       </div>`,
   };
