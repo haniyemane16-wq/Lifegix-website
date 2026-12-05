@@ -14,3 +14,12 @@ Alle foto's komen van Unsplash (Unsplash License) of Pexels (Pexels License). Be
 - stoel.jpg: Giorgio Trovato, https://unsplash.com/photos/black-leather-barber-chair-near-glass-window-XBcURNhKeog
 - gereedschap.jpg: dwi rina, https://unsplash.com/photos/black-framed-eyeglasses-beside-black-pen-sjjvyTFsnW8
 - verzorging.jpg: Tugba Ozturk, https://www.pexels.com/photo/comb-and-bottle-of-cosmetic-19572634/
+
+## Autodemo's (public/demo/auto), gebruikt in de losse Vercel-projecten Autoservice Dorpsbrug en Garage Veldzicht
+- dorp-hero.jpg: Bengkel Mobil Matic Bandung (Unsplash), https://unsplash.com/photos/a-man-working-on-a-vehicle-in-a-garage-Ls4XXuWbJp8
+- dorp-werkplaats.jpg: Renee Razumov (Pexels), https://www.pexels.com/photo/modern-car-repair-shop-interior-with-vehicle-33814736/
+- dorp-gereedschap.jpg: Pixabay (Pexels), https://www.pexels.com/photo/set-of-tool-wrench-162553/
+- dorp-band.jpg: engin akyurt (Unsplash), https://unsplash.com/photos/a-close-up-of-a-tire-on-a-car-DYeP4W7RerM
+- veld-terrein.jpg: Mario Amé (Pexels), https://www.pexels.com/photo/cars-parked-in-row-17357811/
+- veld-sleutels.jpg: Brett Jordan (Pexels), https://www.pexels.com/photo/car-keys-on-white-surface-842528/
+- veld-motor.jpg: Fatih Erden (Pexels), https://www.pexels.com/photo/a-mechanic-opening-the-oil-filler-cap-of-a-car-engine-10490621/
