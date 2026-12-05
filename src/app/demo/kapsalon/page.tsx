@@ -88,6 +88,42 @@ export default function KapsalonHome() {
         </div>
       </section>
 
+      {/* ── In de salon ── */}
+      <section className="py-16 px-6 border-t border-[#e0a58c]/10">
+        <div className="max-w-5xl mx-auto">
+          <h2 className="font-serif text-3xl text-[#f3e9e4] text-center mb-10">In de salon</h2>
+          <div className="grid gap-3 md:grid-cols-3">
+            <div className="relative aspect-[4/3] rounded-md overflow-hidden md:col-span-2 md:row-span-2 md:aspect-auto md:min-h-[360px]">
+              <Image
+                src="/demo/kapsalon/salon.jpg"
+                alt="Lichte salon met zwarte kappersstoelen en ronde spiegels"
+                fill
+                sizes="(min-width: 768px) 66vw, 90vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="relative aspect-[4/3] rounded-md overflow-hidden">
+              <Image
+                src="/demo/kapsalon/gereedschap.jpg"
+                alt="Schaar, kammen en kwasten op een wit vlak"
+                fill
+                sizes="(min-width: 768px) 33vw, 90vw"
+                className="object-cover"
+              />
+            </div>
+            <div className="relative aspect-[4/3] rounded-md overflow-hidden">
+              <Image
+                src="/demo/kapsalon/verzorging.jpg"
+                alt="Pompflesje met haarproduct op een houten plank, met handdoeken"
+                fill
+                sizes="(min-width: 768px) 33vw, 90vw"
+                className="object-cover"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ── CTA ── */}
       <section className="py-20 px-6 border-t border-[#e0a58c]/10 text-center">
         <h2 className="font-serif text-3xl text-[#f3e9e4] mb-4">Afspraak maken</h2>

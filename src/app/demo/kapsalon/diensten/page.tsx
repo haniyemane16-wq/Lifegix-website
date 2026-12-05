@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 
 export const metadata: Metadata = { title: "Diensten & prijzen" };
 
@@ -31,6 +32,16 @@ export default function DienstenPage() {
           <p className="mt-4 text-[#f3e9e4]/60 max-w-md mx-auto">
             Dit zijn onze prijzen. Twijfel je wat bij je past? Vraag het bij het maken van je afspraak.
           </p>
+        </div>
+
+        <div className="relative aspect-[16/7] rounded-md overflow-hidden mb-14">
+          <Image
+            src="/demo/kapsalon/gereedschap.jpg"
+            alt="Schaar, kammen en kwasten op een wit vlak"
+            fill
+            sizes="(min-width: 768px) 768px, 90vw"
+            className="object-cover"
+          />
         </div>
 
         <div className="flex flex-col gap-12">
