@@ -4,15 +4,19 @@ import { NextRequest, NextResponse } from "next/server";
 // onder /demo/kapsalon, zonder dat de bezoeker dat pad in de URL ziet.
 const SUBDOMAIN_ROUTES: Record<string, string> = {
   "kapsalondavines.lifegix.nl": "/demo/kapsalon",
-  // De Tweede Helft (inzamelactie): statische pagina in public/tweede-helft.html.
-  "tweedehelft.lifegix.nl": "/tweede-helft",
-  // Eigen domein van de actie (gekocht bij mijn.host, gekoppeld in Vercel).
-  "detweedehelft-actie.nl": "/tweede-helft",
-  "www.detweedehelft-actie.nl": "/tweede-helft",
+};
+
+// De Tweede Helft is een eigen site (eigen repo, eigen Vercel-project) op
+// detweedehelft-actie.nl. Het oude subdomein sturen we daar naartoe.
+const DOORVERWIJZEN: Record<string, string> = {
+  "tweedehelft.lifegix.nl": "https://detweedehelft-actie.nl",
 };
 
 export function proxy(req: NextRequest) {
   const host = req.headers.get("host") ?? "";
+  const doel = DOORVERWIJZEN[host];
+  if (doel) return NextResponse.redirect(doel, 307);
+
   const basePath = SUBDOMAIN_ROUTES[host];
 
   if (!basePath) return NextResponse.next();
