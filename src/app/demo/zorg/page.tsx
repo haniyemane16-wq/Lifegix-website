@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import ZorgNavbarClient from "./ZorgNavbar";
 
@@ -22,7 +21,6 @@ export default function ZorgDemoPage() {
       <Hero />
       <TrustBalk />
       <Behandelingen />
-      <PraktijkFotos />
       <Vergoeding />
       <Team />
       <Reviews />
@@ -74,18 +72,7 @@ function Hero() {
             <span>✓ Gratis parkeren</span>
           </div>
         </div>
-        <div>
-        <div className="relative aspect-[4/3] overflow-hidden rounded-t-xl">
-          <Image
-            src="/demo/fysiofit/praktijk.jpg"
-            alt="Behandelkamer van FysioFit met een behandeltafel"
-            fill
-            priority
-            sizes="(min-width: 1024px) 440px, 100vw"
-            className="object-cover"
-          />
-        </div>
-        <div className="p-6 rounded-b-xl" style={{ background: C.bg, border: `1px solid ${C.border}`, borderTop: "none" }}>
+        <div className="p-6 rounded-xl" style={{ background: C.bg, border: `1px solid ${C.border}` }}>
           <h2 className="text-sm font-semibold mb-2" style={{ color: C.tekst }}>De praktijk in het kort</h2>
           <dl>
             {kort.map((k, i) => (
@@ -96,7 +83,6 @@ function Hero() {
               </div>
             ))}
           </dl>
-        </div>
         </div>
       </div>
     </section>
@@ -144,31 +130,6 @@ function Behandelingen() {
           style={{ color: C.accent, touchAction: "manipulation" }}>
           Afspraak maken
         </a>
-      </div>
-    </section>
-  );
-}
-
-function PraktijkFotos() {
-  const fotos = [
-    { src: "/demo/fysiofit/behandeling.jpg", alt: "Een therapeut behandelt de nek van een patiënt", label: "Behandeling met de hand" },
-    { src: "/demo/fysiofit/oefenen.jpg", alt: "Yogamat, handdoek en gewichten klaar voor oefeningen", label: "Oefenen op de praktijk" },
-    { src: "/demo/fysiofit/ontvangst.jpg", alt: "Lichte ontvangstruimte met balie en wachtruimte", label: "Ontvangst en wachtruimte" },
-  ];
-  return (
-    <section className="py-16 sm:py-20 px-6">
-      <div className="max-w-6xl mx-auto">
-        <h2 className="text-3xl font-bold mb-8" style={{ color: C.tekst }}>Een kijkje in de praktijk</h2>
-        <div className="grid sm:grid-cols-3 gap-4">
-          {fotos.map((f) => (
-            <figure key={f.src}>
-              <div className="relative aspect-[4/3] overflow-hidden rounded-xl">
-                <Image src={f.src} alt={f.alt} fill sizes="(min-width: 1152px) 370px, (min-width: 640px) 33vw, 100vw" className="object-cover" />
-              </div>
-              <figcaption className="mt-2 text-sm" style={{ color: C.tekstMid }}>{f.label}</figcaption>
-            </figure>
-          ))}
-        </div>
       </div>
     </section>
   );
